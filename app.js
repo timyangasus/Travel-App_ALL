@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.02.1';
+const APP_VERSION = '2026.12.02.2';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -3942,7 +3942,6 @@ function ndViewClick(e, i) {
   const hasPt = typeof e.clientX === 'number' && typeof e.clientY === 'number' && view;
   const off = hasPt ? _ndOffsetAt(view, e.clientX, e.clientY) : null;
   const st = body ? body.scrollTop : 0;
-  const contentY = hasPt && body ? e.clientY - body.getBoundingClientRect().top + body.scrollTop : null;
   _nd.edit = i;
   _ndSyncViews();
   const ta = _ndBlockEl(i);
@@ -3950,23 +3949,45 @@ function ndViewClick(e, i) {
   const pos = off === null ? ta.value.length : Math.min(off, ta.value.length);
   ta.setSelectionRange(pos, pos);
   if (body) body.scrollTop = st;
-  // 鍵盤升起後可視區域會縮小：被點的那一行如果被鍵盤擋住，就捲到看得到的位置（可重複執行、不會越捲越多）
-  if (contentY !== null && body) {
-    const reveal = () => {
-      const vis = contentY - body.scrollTop, h = body.clientHeight;
-      if (vis > h - 70) body.scrollTop = contentY - (h - 70);
-      else if (vis < 30) body.scrollTop = Math.max(0, contentY - 30);
-    };
-    setTimeout(reveal, 320); setTimeout(reveal, 650);
-  }
+  ndBlockFocus(i, ta);   // 之後游標那行若被鍵盤擋住，會自動捲到看得到
 }
 function ndBlockInput(i, el) {
   _nd.blocks[i].v = el.value;
   ndBlockCur(i, el);
   ndInput();
 }
-function ndBlockCur(i, el) { _nd.cur = { i, pos: el.selectionStart }; }   // 記住游標，加照片時插在這裡
-function ndBlockFocus(i, el) { _nd.edit = i; ndBlockCur(i, el); }
+function ndBlockCur(i, el) {
+  _nd.cur = { i, pos: el.selectionStart };   // 記住游標，加照片時插在這裡
+  if (document.activeElement === el) _ndRevealCaret(el);
+}
+function ndBlockFocus(i, el) {
+  _nd.edit = i; ndBlockCur(i, el);
+  // 鍵盤是慢慢升起來的，可視區域會逐步縮小，所以分幾次確認游標沒被擋住
+  [60, 320, 650].forEach(t => setTimeout(() => { if (document.activeElement === el) _ndRevealCaret(el); }, t));
+}
+/* 讓游標所在那一行保持在「鍵盤上方、看得到」的位置（輸入框是整段撐高的，iOS 不一定會自己捲過去） */
+function _ndCaretY(ta) {
+  const cs = getComputedStyle(ta);
+  const m = document.createElement('div');
+  m.style.cssText = 'position:absolute;visibility:hidden;left:-9999px;top:0;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;box-sizing:border-box;';
+  ['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','paddingTop','paddingBottom','paddingLeft','paddingRight'].forEach(k => { m.style[k] = cs[k]; });
+  m.style.width = ta.clientWidth + 'px';
+  m.textContent = ta.value.slice(0, ta.selectionStart);
+  const mark = document.createElement('span'); mark.textContent = '\u200b'; m.appendChild(mark);
+  document.body.appendChild(m);
+  const y = mark.offsetTop, lh = parseFloat(cs.lineHeight) || 26;
+  document.body.removeChild(m);
+  return { y, lh };
+}
+function _ndRevealCaret(ta) {
+  const body = document.getElementById('nd-body');
+  if (!body || !ta || !_nd.open) return;
+  const { y, lh } = _ndCaretY(ta);
+  const top = ta.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop + y;   // 游標那行在內容中的位置
+  const h = body.clientHeight, pad = 28;
+  if (top + lh + pad > body.scrollTop + h) body.scrollTop = top + lh + pad - h;
+  else if (top - pad < body.scrollTop) body.scrollTop = Math.max(0, top - pad);
+}
 function ndBlockBlur(i, el) {
   ndBlockCur(i, el);
   _nd.edit = null;
@@ -4115,6 +4136,8 @@ function ndSyncViewport() {
   el.style.height = vv.height + 'px';
   el.style.top = vv.offsetTop + 'px';
   el.classList.toggle('kb', vv.height < window.innerHeight - 120);
+  const a = document.activeElement;
+  if (a && a.tagName === 'TEXTAREA' && a.classList.contains('nd-text')) _ndRevealCaret(a);
 }
 if (window.visualViewport) {
   window.visualViewport.addEventListener('resize', ndSyncViewport);
