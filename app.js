@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.11.23.6';
+const APP_VERSION = '2026.12.02.1';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -3918,13 +3918,47 @@ function _ndSyncViews() {
   _ndAutosize();
 }
 function _ndBlockEl(i) { return document.querySelector(`#nd-blocks .nd-blk[data-i="${i}"] textarea`); }
+/* 點閱讀版（有網址的區塊）切回輸入框時，游標要落在「手指點的那個字」，並且畫面不要跳走。
+   以前游標一律放在整段最後面，長筆記點中間某行就會被帶到最底下，而且看不到游標。 */
+function _ndOffsetAt(view, x, y) {
+  let node = null, off = 0;
+  if (document.caretPositionFromPoint) {
+    const p = document.caretPositionFromPoint(x, y);
+    if (p) { node = p.offsetNode; off = p.offset; }
+  } else if (document.caretRangeFromPoint) {
+    const r = document.caretRangeFromPoint(x, y);
+    if (r) { node = r.startContainer; off = r.startOffset; }
+  }
+  if (!node || !view.contains(node)) return null;
+  const rg = document.createRange();
+  rg.selectNodeContents(view);
+  rg.setEnd(node, off);
+  return rg.toString().length;   // 閱讀版的文字內容和原文一樣（連結文字就是網址），所以長度可直接當游標位置
+}
 function ndViewClick(e, i) {
   if (e.target.closest('a')) return;   // 點連結：照原本開啟網址
+  const view = e.target.closest('.nd-view');
+  const body = document.getElementById('nd-body');
+  const hasPt = typeof e.clientX === 'number' && typeof e.clientY === 'number' && view;
+  const off = hasPt ? _ndOffsetAt(view, e.clientX, e.clientY) : null;
+  const st = body ? body.scrollTop : 0;
+  const contentY = hasPt && body ? e.clientY - body.getBoundingClientRect().top + body.scrollTop : null;
   _nd.edit = i;
   _ndSyncViews();
   const ta = _ndBlockEl(i);
-  ta.focus();
-  ta.setSelectionRange(ta.value.length, ta.value.length);
+  ta.focus({ preventScroll: true });
+  const pos = off === null ? ta.value.length : Math.min(off, ta.value.length);
+  ta.setSelectionRange(pos, pos);
+  if (body) body.scrollTop = st;
+  // 鍵盤升起後可視區域會縮小：被點的那一行如果被鍵盤擋住，就捲到看得到的位置（可重複執行、不會越捲越多）
+  if (contentY !== null && body) {
+    const reveal = () => {
+      const vis = contentY - body.scrollTop, h = body.clientHeight;
+      if (vis > h - 70) body.scrollTop = contentY - (h - 70);
+      else if (vis < 30) body.scrollTop = Math.max(0, contentY - 30);
+    };
+    setTimeout(reveal, 320); setTimeout(reveal, 650);
+  }
 }
 function ndBlockInput(i, el) {
   _nd.blocks[i].v = el.value;
