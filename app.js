@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.03.1';
+const APP_VERSION = '2026.12.03.2';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -4605,10 +4605,10 @@ function renderHotelCards() {
     return;
   }
   const sorted = [...data.hotels].sort((a, b) => {
-    const pa = (a.checkin || a.dates || '').replace(/[^\d]/g, '');
-    const pb = (b.checkin || b.dates || '').replace(/[^\d]/g, '');
-    if (!pa) return 1; if (!pb) return -1;
-    return pa.localeCompare(pb);
+    const first = h => { const m = String(h.checkin || h.dates || '').match(/(\d{1,2})\/(\d{1,2})/); return m ? _hotelDate(+m[1], +m[2]).getTime() : null; };
+    const pa = first(a), pb = first(b);
+    if (pa === null) return 1; if (pb === null) return -1;
+    return pa - pb;   // 跨年行程（12 月 → 隔年 1 月）也會照時間順序排
   });
   el.innerHTML = sorted.map(h => {
     const nights = h.nights || 0;
@@ -5081,7 +5081,8 @@ function _parseItineraryText(text) {
 
   function dateToDayNum(month, day) {
     if (!tripStart) return 0;
-    const d = new Date(tripStart.getFullYear(), month-1, day);
+    let d = new Date(tripStart.getFullYear(), month-1, day);
+    if (d < tripStart) d = new Date(tripStart.getFullYear() + 1, month-1, day);   // 跨年行程：比出發日早的月日算隔年
     const diff = Math.round((d - tripStart) / 86400000);
     return diff >= 0 ? diff + 1 : 0;
   }
@@ -5515,8 +5516,9 @@ function _parseExpenseText(text) {
 
   function dateToDayNum(year, month, day) {
     if (!tripStart) return 0;
-    const y = year || tripStart.getFullYear();
-    const d = new Date(y, month-1, day);
+    let y = year || tripStart.getFullYear();
+    let d = new Date(y, month-1, day);
+    if (!year && d < tripStart) d = new Date(y + 1, month-1, day);   // 沒寫年份的跨年行程
     const diff = Math.round((d - tripStart) / 86400000);
     return diff >= 0 ? diff + 1 : 0;
   }
