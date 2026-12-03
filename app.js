@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.02.2';
+const APP_VERSION = '2026.12.03.1';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -4450,11 +4450,37 @@ function hotelDefaults() {
 let _hotelEditId = null;
 let _sheetBreakfast = false;
 
+/* 住宿日期只寫「月/日」，所以星期幾和晚數要靠「行程是哪一年」來算（不是今年） */
+function _tripStartDate() {
+  try {
+    const t = (data?.settings?.tripDates || '') + ' ' + (data?.days?.[0]?.banner?.date || '');
+    const m = t.match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    const y = t.match(/(\d{4})/);
+    if (y) return new Date(+y[1], 0, 1);
+  } catch (e) {}
+  return new Date(new Date().getFullYear(), 0, 1);
+}
+function _hotelDate(mo, dy) {
+  const st = _tripStartDate();
+  let d = new Date(st.getFullYear(), mo - 1, dy);
+  if (d < st) d = new Date(st.getFullYear() + 1, mo - 1, dy);   // 跨年行程：比出發日還早的月日算隔年
+  return d;
+}
+const _WD = ['日','一','二','三','四','五','六'];
+/* 把「02/27（五）-03/03（二）」裡每個日期的星期重新依行程年份算一次（舊資料也會跟著修正） */
+function _fixHotelDates(str) {
+  return String(str || '').replace(/(\d{1,2})\/(\d{1,2})(?:（[日一二三四五六]）)?/g, (all, mo, dy) => {
+    const d = _hotelDate(+mo, +dy);
+    return String(mo).padStart(2, '0') + '/' + String(dy).padStart(2, '0') + '（' + _WD[d.getDay()] + '）';
+  });
+}
+
 function calcNights(checkin, checkout) {
   const parse = s => {
     const m = String(s||'').match(/(\d{1,2})\/(\d{1,2})/);
     if (!m) return null;
-    return new Date(new Date().getFullYear(), parseInt(m[1])-1, parseInt(m[2]));
+    return _hotelDate(parseInt(m[1]), parseInt(m[2]));
   };
   const a = parse(checkin), b = parse(checkout);
   if (!a || !b) return 0;
@@ -4480,8 +4506,8 @@ function fmtHotelDates(el) {
   const fmt = (d4) => {
     if (d4.length < 4) return d4.slice(0,2) + (d4.length > 2 ? '/' + d4.slice(2) : '');
     const mo = d4.slice(0,2), dy = d4.slice(2,4);
-    const dt = new Date(new Date().getFullYear(), parseInt(mo)-1, parseInt(dy));
-    const wd = ['日','一','二','三','四','五','六'][dt.getDay()];
+    const dt = _hotelDate(parseInt(mo), parseInt(dy));
+    const wd = _WD[dt.getDay()];
     return mo + '/' + dy + '（' + wd + '）';
   };
   if (digits.length <= 4) {
@@ -4518,7 +4544,7 @@ function openHotelSheet(editId) {
     if (h) {
       const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
       set('hf-name',  h.name);
-      set('hf-dates', h.dates || '');
+      set('hf-dates', _fixHotelDates(h.dates));
       set('hf-ref',   h.ref);
       set('hf-addr',  h.addr);
       if (document.getElementById('hf-price'))
@@ -4600,7 +4626,7 @@ function renderHotelCards() {
         <div class="hotel2-info">
           <div class="hotel2-info-top">
             ${nights > 0 ? `<span class="hotel2-nights">${nights} 晚</span>` : ''}
-            <span class="hotel2-dates">${esc(h.dates || '日期未設定')}</span>
+            <span class="hotel2-dates">${esc(h.dates ? _fixHotelDates(h.dates) : '日期未設定')}</span>
           </div>
           <div class="hotel2-name">${esc(h.name || '未命名')}</div>
           ${h.ref ? `<div class="hotel2-ref"><div class="hotel2-ref-label">訂單編號</div><div class="hotel2-ref-val">${esc(h.ref)}</div></div>` : ''}
