@@ -1125,15 +1125,6 @@ canvas { display: block; width: 100%; height: 100%; }
 }
 .day-tabs-add-event svg path { fill: #4A6FDC; }
 .day-tabs-add-event:active { opacity: 0.5; }
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: #4A6FDC;
-  font-size: 24px;
-  line-height: 1;
-  padding: 0 2px;
-  font-weight: 700;
-}
 .day-tabs { display: flex; overflow-x: auto; align-items: center; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .day-tabs::-webkit-scrollbar { display: none; }
 .day-tab {
@@ -3926,3 +3917,154 @@ textarea ~ .field-x {
 .cur-seg button { background: #fff; border: none; padding: 6px 12px; font-family: var(--mono); font-size: 12px; font-weight: 700; color: #777; cursor: pointer; }
 .cur-seg button + button { border-left: 1px solid #D5D5D5; }
 .cur-seg button.on { background: #1A1A1A; color: #fff; }
+
+
+/* ═══════════════════════════════════════════════════════════
+   UI 視覺規格 V1.0（集中管理）
+   放在檔案最後面：同名的舊樣式以這裡為準。尺寸單位 px ＝ 規格的 pt。
+   不動：品牌藍、等寬字型、行程封面破版、天氣裁切、DAY 黑色圓形、票券造型、分類 icon 配色
+═══════════════════════════════════════════════════════════ */
+:root {
+  --hair: 1px;                 /* 1 實體像素：2x 螢幕 0.5px、3x 螢幕 0.333px */
+  --brand: #4A6FDC;
+  --t1: #1A1A1A; --t2: #333333; --t3: #666B76; --t4: #737985;
+  --ic-off: #939BAB; --line: #E5E7EB; --bg-soft: #F3F4F6;
+  --chev: #A0A7B3; --del: #B8BDC6;
+}
+@media (min-resolution: 2dppx) { :root { --hair: 0.5px; } }
+@media (min-resolution: 3dppx) { :root { --hair: 0.3333px; } }
+
+/* 刪除 ×：視覺 14px、#B8BDC6，用透明區域把點擊範圍擴到 44×44，不改位置與邏輯 */
+.t-del-btn, .fc2-del, .hotel2-del, .exp-row-del { font-size: 14px; color: var(--del); }
+.t-del-btn { opacity: 1; }
+.exp-row-del { position: relative; }
+.t-del-btn::after, .fc2-del::after, .hotel2-del::after, .exp-row-del::after {
+  content: ''; position: absolute; inset: -15px;
+}
+
+/* ── 09 底部導覽列 ── */
+.tab-bar { border-top: var(--hair) solid var(--line); }
+.tab-item { gap: 4px; }
+.tab-icon { width: 22px; height: 22px; }
+.tab-icon svg { width: 22px; height: 22px; }
+.tab-icon svg path { fill: var(--ic-off); }
+.tab-item.active .tab-icon svg path { fill: var(--brand); }
+.tab-label { font-size: 11px; font-weight: 500; color: var(--ic-off); letter-spacing: 0; }
+.tab-item.active .tab-label { color: var(--brand); font-weight: 500; }
+
+/* ── 02 首頁 ── */
+.home-brand { font-size: 16px; font-weight: 600; }
+.home-year-tab { font-size: 17px; font-weight: 600; color: var(--ic-off); }
+.home-year-tab.active { color: var(--t1); border-bottom-color: var(--brand); }
+.home-trip-list-topline, .home-trip-row-bottom-line { height: var(--hair); background: var(--line); }
+.home-trip-row-inner { padding-top: 10px; padding-bottom: 10px; gap: 7px; }   /* 7 + 文字 margin 5 ＝ 圖與字距 12 */
+.home-trip-body { padding-top: 8px; }
+.home-trip-date { font-size: 14px; font-weight: 600; letter-spacing: 0.3px; line-height: 1.2; margin-top: 0; margin-bottom: 6px; }
+.home-trip-name { font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: 0; }
+
+/* ── 03 行程頁：DAY 選擇區（行程、記帳共用）── */
+.day-tabs-wrap { padding-left: 20px; padding-right: 20px; border-bottom: var(--hair) solid var(--line); }
+.day-tabs-header { padding: 10px 0 0; min-height: 32px; align-items: center; }
+.day-tabs-label { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: var(--ic-off); }
+.day-tabs-add-event { padding: 11px; margin: -11px 0; }
+.day-tabs-add-event:last-child { margin-right: -11px; }
+.day-tabs-add-event svg { width: 22px; height: 22px; }
+.day-tabs { margin-left: -4px; padding-bottom: 10px; }
+.day-tab { min-width: 40px; width: 40px; height: 36px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 500; color: var(--ic-off); }
+.day-tab.active { color: #fff !important; }
+
+/* ── 03 行程頁：時間軸 ── */
+.timeline-section { padding: 20px 20px 8px; }
+.timeline-item { gap: 18px; }                         /* 圓點中心距左 30、文字距左 58 */
+.timeline-left { width: 20px; }
+.timeline-dot { width: 14px; height: 14px; border-width: 2.5px; }
+.timeline-line { width: 1px; background: #B9C7F5 !important; opacity: 1; margin-top: 4px; }
+.timeline-right { padding-bottom: 24px; }
+.timeline-time-row { margin-bottom: 4px; }
+.timeline-time { font-size: 16px; font-weight: 600; }
+.timeline-title { font-size: 17px; font-weight: 700; color: var(--t1); letter-spacing: 0; margin-top: 0; }
+.timeline-note { font-size: 15px; font-weight: 400; color: var(--t2); line-height: 24px; margin-top: 6px; }
+.timeline-addr { font-size: 13px; color: var(--t3); margin-top: 6px; }
+.timeline-station-row { margin-top: 8px; }
+.timeline-station-name { font-size: 13px; font-weight: 600; }
+.transit-pill { font-size: 11px; font-weight: 500; }
+.t-del-btn { top: 0; right: 0; }
+
+/* ── 04 旅遊資訊頁 ── */
+#screen-info .screen-title, #screen-settings .screen-title { font-size: 26px; font-weight: 700; letter-spacing: 0; }
+.info-list { padding-top: 16px; }
+.info-list-item { min-height: 64px; padding: 0 20px; gap: 20px; border-bottom: none; position: relative; }
+.info-list-item::after { content: ''; position: absolute; left: 64px; right: 20px; bottom: 0; height: var(--hair); background: var(--line); }
+.info-list-item:last-child::after { display: none; }
+.info-list-icon { width: 24px; height: 24px; }
+.info-list-icon svg { width: 24px; height: 24px; }
+.info-list-label { font-size: 17px; font-weight: 500; color: var(--t1); letter-spacing: 0; }
+.info-list-item > svg:last-child { width: 16px; height: 16px; }
+.info-list-item > svg:last-child path { fill: var(--chev); }
+
+/* ── 05 機票頁 ── */
+#screen-info-flight .screen-title, #screen-info-hotel .screen-title, #screen-expense .screen-title { font-size: 22px; font-weight: 700; letter-spacing: 0; }
+#screen-info-flight { background: var(--bg-soft); }
+.fc2 { margin-left: 24px; margin-right: 24px; }
+.fc2:first-child { margin-top: 32px; }
+.fc2-head { padding: 24px 24px 16px; }
+.fc2-seg { padding: 24px; }
+.fc2-pnr-label { font-size: 12px; font-weight: 400; color: var(--t4); letter-spacing: 0; }
+.fc2-pnr { font-size: 20px; font-weight: 700; }
+.fc2-airline-name { font-size: 20px; font-weight: 600; }
+.fc2-seg-tag { font-size: 12px; font-weight: 600; color: var(--t4); letter-spacing: 0.04em; }
+.fc2-date-row { font-size: 13px; font-weight: 500; color: var(--t4); }
+.fc2-flightno { font-size: 13px; font-weight: 600; }
+.fc2-time { font-size: 26px; font-weight: 600; }
+.fc2-code { font-size: 24px; font-weight: 700; }
+.fc2-aname { font-size: 12px; font-weight: 400; color: var(--t3); }
+.fc2-terminal { font-size: 13px; font-weight: 600; }
+.fc2-duration { font-size: 12px; font-weight: 500; }
+.fc2-meta-label, .fc2-price-label { font-size: 12px; font-weight: 400; color: var(--t4); letter-spacing: 0; }
+.fc2-meta-val { font-size: 16px; font-weight: 600; }
+.fc2-price-val { font-size: 20px; font-weight: 600; }
+.fc2-plane { width: 16px; height: 16px; transform: rotate(90deg); }   /* 飛機水平朝右 */
+
+/* ── 06 住宿頁 ── */
+.hotel-card2 { border: var(--hair) solid var(--line); margin: 0 16px 16px; }
+.hotel-card2:first-child { margin-top: 24px; }
+.hotel2-info { padding: 16px 14px; }
+.hotel2-info-top { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 6px; }
+.hotel2-nights { font-size: 12px; font-weight: 500; background: none; padding: 0; color: var(--t3); }
+.hotel2-dates { font-size: 15px; font-weight: 600; }
+.hotel2-name { font-size: 17px; font-weight: 600; letter-spacing: 0; margin-bottom: 12px; }
+.hotel2-ref { margin-bottom: 12px; }
+.hotel2-ref-label { font-size: 12px; font-weight: 400; color: var(--t4); letter-spacing: 0; margin-bottom: 4px; }
+.hotel2-ref-val { font-size: 14px; font-weight: 500; color: var(--t2); }
+.hotel2-addr { font-size: 13px; color: var(--t3); line-height: 20px; margin-bottom: 12px; white-space: pre-line; }
+.hotel2-price-row { border-top: var(--hair) solid var(--line); padding-top: 12px; }
+.hotel2-price-label { font-size: 12px; color: var(--t4); }
+.hotel2-price-val { font-size: 22px; font-weight: 600; }
+.hotel2-del { top: 4px; right: 8px; }
+
+/* ── 07 記帳頁 ── */
+.expense-total-card { padding: 16px 0; }
+.expense-total-label, .expense-trip-label { font-size: 14px; font-weight: 400; }
+.expense-total-amount { font-size: 36px; font-weight: 600; letter-spacing: -1px; }
+.expense-trip-amount { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; color: var(--t3); }
+.exp-row { padding: 16px 20px; }
+.exp-row::after { left: 20px; right: 20px; height: 1px; background-image: radial-gradient(circle, #D9DCE2 0.5px, transparent 0.5px); }
+.exp-row-icon { width: 24px; padding-left: 0; }
+.exp-row-icon svg { width: 18px; height: 18px; }
+.exp-row-icon-time { font-size: 12px; color: var(--t3); }
+.exp-row-label { font-size: 17px; font-weight: 600; }
+.exp-row-subitems { margin-top: 6px; gap: 0; padding-left: 0; }
+.exp-row-subitem { font-size: 14px; line-height: 22px; color: var(--t2); }
+.exp-row-amt { font-size: 17px; font-weight: 600; letter-spacing: 0; }
+
+/* ── 08 設定頁 ── */
+.set-body { padding: 24px 20px 80px; }
+.set-field { min-height: 68px; padding: 12px 0; }
+.set-field-label { font-size: 13px; font-weight: 400; color: var(--t4); margin-bottom: 6px; }
+.set-field-val { font-size: 17px; font-weight: 500; color: var(--t1); }
+.set-section-label { font-size: 13px; font-weight: 500; color: var(--t4); margin-top: 0; margin-bottom: 8px; }  /* 上方 32 由前一區塊的下邊距提供 */
+.set-action { min-height: 56px; padding: 0; border-bottom-width: var(--hair); border-bottom-color: var(--line); }
+.set-action-title { font-size: 17px; font-weight: 500; color: var(--t1); }
+.set-action-hint { margin-left: auto; margin-right: 8px; font-size: 13px; font-weight: 400; color: var(--t4); }
+.set-action svg, .set-field-row svg { width: 16px; height: 16px; flex-shrink: 0; }
+.set-action svg path, .set-field-row svg path { fill: var(--chev); }

@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="icon-512.png?v=15">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=15">
   <title>旅遊誌</title>
-  <link rel="stylesheet" href="style.css?v=2026.12.19.5">
+  <link rel="stylesheet" href="style.css?v=2026.12.20.1">
 </head>
 <body>
 
@@ -43,7 +43,7 @@
     <div class="day-tabs-wrap">
       <div class="day-tabs-header">
         <span class="day-tabs-label">DAY</span>
-        <div style="display:flex;align-items:center;gap:6px">
+        <div style="display:flex;align-items:center;gap:0">
           <button onclick="openSmartImport()" class="day-tabs-add-event"><svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg></button>
           <button class="day-tabs-add-event" onclick="openEventModal()"><svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg></button>
         </div>
@@ -165,21 +165,21 @@
         </div>
         <div class="day-tabs" id="expense-day-tabs"></div>
       </div>
-      <div style="padding:0 42px 6px;margin-top:-20px">
+      <div style="padding:0 24px">
         <div class="expense-total-card">
-          <div style="display:flex;align-items:flex-end;justify-content:space-between">
+          <div style="display:flex;align-items:center;justify-content:space-between">
             <span class="expense-total-label">當日合計</span>
             <div class="expense-total-amount" id="expense-total">0</div>
           </div>
-          <div class="expense-trip-total-row" style="margin-top:12px;justify-content:space-between">
+          <div class="expense-trip-total-row" style="margin-top:8px;justify-content:space-between">
             <span class="expense-trip-label">旅行總計</span>
             <span class="expense-trip-amount" id="expense-trip-total">0</span>
           </div>
         </div>
       </div>
-      <div style="margin:-20px 24px 0">
-        <div style="height:1.5px;background:#C2C2C2;width:100%"></div>
-        <span class="expense-count-label" id="expense-count" style="display:block;color:#AAAAAA;font-size:10px;margin-top:8px;margin-bottom:8px">0 筆記錄</span>
+      <div style="margin:0 24px">
+        <div style="height:var(--hair);background:#D9DCE2;width:100%"></div>
+        <span class="expense-count-label" id="expense-count" style="display:block;color:#737985;font-size:12px;margin-top:12px;margin-bottom:16px">0 筆記錄</span>
       </div>
     </div>
     <div class="expense-list" id="expense-list" style="overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;height:0;background:#fff"></div>
@@ -203,7 +203,7 @@
       </button>
       <button class="info-list-item" id="info-btn-hotel" onclick="openInfoSub('hotel')">
         <span class="info-list-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="24" height="24"><path d="M40-200v-600h80v400h320v-320h320q66 0 113 47t47 113v360h-80v-120H120v120H40Zm155-275q-35-35-35-85t35-85q35-35 85-35t85 35q35 35 35 85t-35 85q-35 35-85 35t-85-35Zm325 75h320v-160q0-33-23.5-56.5T760-640H520v240ZM308.5-531.5Q320-543 320-560t-11.5-28.5Q297-600 280-600t-28.5 11.5Q240-577 240-560t11.5 28.5Q263-520 280-520t28.5-11.5ZM280-560Zm240-80v240-240Z"/></svg></span>
-        <span class="info-list-label">飯店</span>
+        <span class="info-list-label">住宿</span>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="18" height="18"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>
       </button>
       <button class="info-list-item" id="info-btn-expense" onclick="openInfoSub('expense')">
@@ -585,10 +585,11 @@
 
 
       <!-- 第三區塊 -->
-      <div class="set-section-label">設定</div>
+      <div class="set-section-label">資料管理</div>
       <div class="set-section">
         <div class="set-action" onclick="exportBackup()">
-          <span class="set-action-title">匯出備份<span id="last-backup-hint" style="font-size:12px;font-weight:400;color:#AAAAAA;margin-left:10px"></span></span>
+          <span class="set-action-title">匯出備份</span>
+          <span id="last-backup-hint" class="set-action-hint"></span>
           <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path fill="#1A1A1A" d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>
         </div>
         <div class="set-action" onclick="document.getElementById('import-json-input').click()">
@@ -597,7 +598,8 @@
           <input type="file" id="import-json-input" accept=".zip,.json,application/zip,application/json" style="display:none" onchange="importBackup(this)">
         </div>
         <div class="set-action" id="legacy-photo-row" onclick="migrateLegacyPhotos()" style="display:none">
-          <span class="set-action-title">轉存舊照片到手機<span id="legacy-photo-hint" style="font-size:12px;font-weight:400;color:#AAAAAA;margin-left:10px"></span></span>
+          <span class="set-action-title">轉存舊照片到手機</span>
+          <span id="legacy-photo-hint" class="set-action-hint"></span>
           <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path fill="#1A1A1A" d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>
         </div>
         <div class="set-action" onclick="exportItinerary()">
@@ -605,7 +607,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px"><path fill="#1A1A1A" d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>
         </div>
       </div>
-      <div id="app-version" style="text-align:center;font-family:var(--mono);font-size:11px;color:#BBBBBB;padding:28px 0 12px"></div>
+      <div id="app-version" style="text-align:center;font-family:var(--mono);font-size:12px;color:#939BAB;padding:32px 0 12px"></div>
     </div>
   </div>
 
@@ -1148,8 +1150,8 @@
   </div>
 </div>
 
-<script src="guide-bangkok.js?v=2026.12.19.5"></script>
-<script src="app.js?v=2026.12.19.5"></script>
+<script src="guide-bangkok.js?v=2026.12.20.1"></script>
+<script src="app.js?v=2026.12.20.1"></script>
 
 
 </body>
