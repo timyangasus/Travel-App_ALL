@@ -4068,3 +4068,109 @@ textarea ~ .field-x {
 .set-action-hint { margin-left: auto; margin-right: 8px; font-size: 13px; font-weight: 400; color: var(--t4); }
 .set-action svg, .set-field-row svg { width: 16px; height: 16px; flex-shrink: 0; }
 .set-action svg path, .set-field-row svg path { fill: var(--chev); }
+
+
+/* ═══════════════════════════════════════════════════════════
+   UI 視覺規格 V1.1：點檢表、全域新增／編輯表單
+═══════════════════════════════════════════════════════════ */
+
+/* ── 12 點檢表 ── */
+#screen-info-checklist .screen-title { font-size: 22px; font-weight: 700; letter-spacing: 0; }
+#screen-info-checklist .sub-header-action { min-width: 44px; min-height: 44px; justify-content: center; }
+#screen-info-checklist .sub-header-action svg { width: 22px; height: 22px; }
+#screen-info-checklist .info-section { padding: 24px 0 20px; }
+.cl-group { margin-bottom: 28px; }
+.cl-group-header { padding: 0 24px 10px; min-height: 28px; }
+.cl-group-title { font-size: 19px; font-weight: 600; color: var(--t1); }
+.cl-row { padding: 0 24px; min-height: 44px; gap: 12px; }
+.cl-circle { width: 22px; height: 22px; border: 1.5px solid var(--del); background: transparent; }
+.cl-circle.cl-checked { background: var(--brand); border-color: var(--brand); }
+.cl-circle svg { width: 14px; height: 14px; }
+.cl-text { font-size: 16px; font-weight: 400; line-height: 23px; color: var(--t1); padding: 10px 0; }
+.cl-row.cl-done .cl-text { color: var(--ic-off); }
+/* ＋ 與 × 共用同一條垂直中心線：兩者都是 44px 寬的置中方塊，往右縮進相同距離 */
+.cl-group-add, .cl-del {
+  width: 44px; height: 44px; margin: -8px -14px -8px 0;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0;
+}
+.cl-row .cl-del { margin: 0 -14px 0 0; }
+.cl-group-add { font-size: 20px; color: var(--brand); }
+.cl-del { font-size: 14px; color: var(--del); opacity: 1; }
+.cl-del:active { color: #E53935; }
+
+/* ── 13 全域表單：底部彈出視窗 ── */
+.modal-overlay { background: rgba(0,0,0,0.35); }
+.form-sheet {
+  display: flex; flex-direction: column;
+  background: #F6F7F9;
+  max-height: 90vh; max-height: 90dvh;
+  padding: 0; overflow: hidden;
+}
+.modal-overlay.kb-open .form-sheet { max-height: 96%; }
+.form-sheet .modal-handle { width: 36px; height: 4px; background: #C9CDD3; margin: 10px auto 0; flex-shrink: 0; }
+.form-head { position: relative; flex-shrink: 0; padding: 14px 64px 0; }   /* 左右各留 64，標題以整個視窗寬度置中 */
+.form-head .modal-title { padding: 0; font-size: 18px; font-weight: 600; color: var(--t1); letter-spacing: 0; line-height: 24px; text-align: center; }
+.form-close {
+  position: absolute; right: 8px; top: 4px; width: 44px; height: 44px;
+  background: none; border: none; cursor: pointer;
+  font-size: 18px; line-height: 1; color: var(--t3);
+  display: flex; align-items: center; justify-content: center; padding: 0;
+}
+.form-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 8px 20px 4px;                                 /* 標題到第一欄 ＝ 8 ＋ 欄位自帶 12 ＝ 20 */
+  overscroll-behavior: contain;
+}
+.form-sheet-flush .form-scroll { padding-left: 0; padding-right: 0; }
+.form-foot {
+  flex-shrink: 0; display: flex; gap: 12px;
+  padding: 16px 20px calc(16px + var(--safe-bottom));
+  background: #F6F7F9;
+}
+.modal-overlay.kb-open .form-foot { padding-bottom: 16px; }
+.form-foot .modal-btn {
+  flex: 1; height: 48px; padding: 0; border-radius: 0;
+  font-size: 16px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.form-foot .modal-btn-cancel { background: #E5E7EB; color: var(--t3); }
+.form-foot .modal-btn-save { background: #000; color: #fff; }
+
+/* ── 14 全域輸入欄位（底線式）── */
+.form-scroll .ff-label, .form-scroll .ev-leg-label {
+  font-size: 13px; font-weight: 500; color: var(--t3); margin-bottom: 6px; letter-spacing: 0;
+}
+.form-scroll .ff-input, .form-scroll .ev-big-input {
+  font-size: 16px; font-weight: 400; color: var(--t1); line-height: 23px;
+  padding: 0 0 8px; border-bottom: 1px solid #D9DDE3;
+}
+.form-scroll .ff-input:focus, .form-scroll .ev-big-input:focus { border-bottom: 1.5px solid #1A1A1A; margin-bottom: -0.5px; }
+.form-scroll .ff-input::placeholder, .form-scroll .ev-big-input::placeholder { color: #939BA7; font-size: 16px; font-weight: 400; }
+.form-scroll textarea.ff-input, .form-scroll textarea.ev-big-input { min-height: 31px; }   /* 多行欄位依內容增高、不截斷 */
+.form-scroll textarea { overflow: hidden; }
+
+/* ── 15/16 新增子項目：藍色虛線直角框（新增轉乘、新增回程共用）── */
+.form-add-wrap { display: block; }
+.ev-leg-add {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 44px; padding: 0; border-radius: 0;
+  background: transparent; border: 1px dashed var(--brand); color: var(--brand);
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.ev-leg-sw { width: 32px; height: 32px; border: 1px solid #D9DDE3; position: relative; }
+.ev-leg-sw::after { content: ''; position: absolute; inset: -6px; }       /* 點擊範圍 44×44 */
+.ev-leg-del { min-width: 44px; min-height: 44px; margin: -12px -12px -12px 0; font-size: 14px; color: var(--del); }
+
+/* ── 17 機票表單 ── */
+.ff-row3 { display: flex; gap: 12px; }
+.ff-row3 > div { min-width: 0; }
+.ff-c-code { flex: 0 0 calc((100% - 24px) * 0.26); }
+.ff-c-name { flex: 0 0 calc((100% - 24px) * 0.56); }
+.ff-c-term { flex: 0 0 calc((100% - 24px) * 0.18); }
+.form-scroll .ff-seg-header { font-size: 14px; font-weight: 600; color: var(--t3); margin: 24px 0 8px; padding: 0; letter-spacing: 0; border: none; text-transform: none; }
+
+/* ── 18 住宿表單：幣別切換 ── */
+.cur-seg { border: 1px solid #D9DDE3; }
+.cur-seg button { height: 32px; padding: 0 12px; font-size: 13px; font-weight: 500; background: #fff; color: var(--t3); border-radius: 0; }
+.cur-seg button + button { border-left: 1px solid #D9DDE3; }
+.cur-seg button.on { background: #1A1A1A; color: #fff; }
