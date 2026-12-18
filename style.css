@@ -3998,7 +3998,7 @@ textarea ~ .field-x {
 .info-list-item:last-child::after { display: none; }
 .info-list-icon { width: 24px; height: 24px; }
 .info-list-icon svg { width: 24px; height: 24px; }
-.info-list-label { font-size: 17px; font-weight: 500; color: var(--t1); letter-spacing: 0; }
+.info-list-label { font-size: 20px; font-weight: 500; color: var(--t1); letter-spacing: 0; }
 .info-list-item > svg:last-child { width: 16px; height: 16px; }
 .info-list-item > svg:last-child path { fill: var(--chev); }
 
@@ -4061,10 +4061,10 @@ textarea ~ .field-x {
 .set-body { padding: 24px 20px 80px; }
 .set-field { min-height: 68px; padding: 12px 0; }
 .set-field-label { font-size: 13px; font-weight: 400; color: var(--t4); margin-bottom: 6px; }
-.set-field-val { font-size: 17px; font-weight: 500; color: var(--t1); }
+.set-field-val { font-size: 20px; font-weight: 500; color: var(--t1); }
 .set-section-label { font-size: 13px; font-weight: 500; color: var(--t4); margin-top: 0; margin-bottom: 8px; }  /* 上方 32 由前一區塊的下邊距提供 */
 .set-action { min-height: 56px; padding: 0; border-bottom-width: var(--hair); border-bottom-color: var(--line); }
-.set-action-title { font-size: 17px; font-weight: 500; color: var(--t1); }
+.set-action-title { font-size: 20px; font-weight: 500; color: var(--t1); }
 .set-action-hint { margin-left: auto; margin-right: 8px; font-size: 13px; font-weight: 400; color: var(--t4); }
 .set-action svg, .set-field-row svg { width: 16px; height: 16px; flex-shrink: 0; }
 .set-action svg path, .set-field-row svg path { fill: var(--chev); }
@@ -4172,3 +4172,11 @@ textarea ~ .field-x {
 .cur-seg button { height: 32px; padding: 0 12px; font-size: 13px; font-weight: 500; background: #fff; color: var(--t3); border-radius: 0; }
 .cur-seg button + button { border-left: 1px solid #D9DDE3; }
 .cur-seg button.on { background: #1A1A1A; color: #fff; }
+
+
+/* 資訊頁列表右側附註（機票／住宿／記帳／筆記） */
+.info-list-hint { margin-left: auto; margin-right: 10px; font-family: var(--mono); font-size: 14px; font-weight: 400; color: var(--t4); white-space: nowrap; max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
+.info-list-hint:empty { display: none; }
+.info-list-label { flex: 0 1 auto; }
+.info-list-item > svg:last-child { margin-left: auto; }
+.info-list-hint + svg:last-child { margin-left: 0; }

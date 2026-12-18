@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.3';
+const APP_VERSION = '2026.12.20.4';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -1187,8 +1187,25 @@ function getInfoModules() {
   return data.settings.infoModules;
 }
 
+/* 資訊頁每一列右側的附註：機票／住宿／記帳顯示金額，筆記顯示則數 */
+function renderInfoHints() {
+  if (!data) return;
+  const set = (id, txt) => { const el = document.getElementById('info-hint-' + id); if (el) el.textContent = txt || ''; };
+  const fmt = (sym, n) => `${sym} ${Math.round(n).toLocaleString()}`;
+  const flightSum = (data.flights || []).reduce((s, f) => s + (parseInt(f.price) || 0), 0);
+  set('flight', flightSum > 0 ? fmt('NT$', flightSum) : '');
+  const bySym = {};
+  (data.hotels || []).forEach(h => { const p = parseInt(h.price) || 0; if (p > 0) { const k = _hotelSymbol(h); bySym[k] = (bySym[k] || 0) + p; } });
+  set('hotel', Object.keys(bySym).map(k => fmt(k, bySym[k])).join(' + '));
+  const expSum = (data.expenses || []).reduce((s, day) => s + (day || []).reduce((ds, i) => ds + (parseFloat(i.amount) || 0), 0), 0);
+  set('expense', expSum !== 0 ? `${expSum < 0 ? '-' : ''}${fmt(getCurrencySymbol(), Math.abs(expSum))}` : '');
+  const notes = Array.isArray(data.notes) ? data.notes.length : 0;
+  set('notes', notes > 0 ? `${notes} 則` : '');
+}
+
 function renderInfoGrid() {
   if (!data) return;
+  renderInfoHints();
   const modules = getInfoModules();
   INFO_MODULE_DEFS.forEach(m => {
     const btn = document.getElementById('info-btn-' + m.id);
@@ -2674,10 +2691,12 @@ function closeInfoSub(name) {
   if (name === 'expense') {
     document.getElementById('screen-expense').classList.remove('active');
     document.getElementById('screen-info').classList.add('active');
+    renderInfoHints();
     return;
   }
   document.getElementById('screen-info-' + name).classList.remove('active');
   document.getElementById('screen-info').classList.add('active');
+  renderInfoHints();
 }
 
 /* ═══════════════════════════════════════
