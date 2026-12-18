@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.19.4';
+const APP_VERSION = '2026.12.19.5';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -4197,7 +4197,7 @@ function openFlightSheet(editId) {
       const fillSeg = (prefix, seg) => {
         if (!seg) return;
         _ffSet('ff-'+prefix+'-flightNo',     seg.flightNo);
-        _ffSet('ff-'+prefix+'-date',         seg.date);
+        _ffSet('ff-'+prefix+'-date',         _fmtMD(seg.date));
         _ffSet('ff-'+prefix+'-times',        seg.fromTime && seg.toTime ? seg.fromTime+'-'+seg.toTime : '');
         _ffSet('ff-'+prefix+'-fromCode',     seg.fromCode);
         _ffSet('ff-'+prefix+'-fromName',     seg.fromName);
@@ -4296,7 +4296,7 @@ function saveFlightSheet() {
     const m = times.match(/(\d{1,2}:\d{2})\s*[-－—–]+\s*(\d{1,2}:\d{2})/);
     return {
       flightNo:     _ffGet('ff-'+prefix+'-flightNo').toUpperCase(),
-      date:         _ffGet('ff-'+prefix+'-date'),
+      date:         _fmtMD(_ffGet('ff-'+prefix+'-date')),
       fromTime:     m ? m[1] : times,
       toTime:       m ? m[2] : '',
       fromCode:     _ffGet('ff-'+prefix+'-fromCode').toUpperCase(),
@@ -4372,7 +4372,7 @@ function renderFlightCards() {
       <div class="fc2-seg">
         <div class="fc2-seg-tag">${label}</div>
         <div class="fc2-date-row">
-          <span>${esc(seg.date||'')}</span>
+          <span>${esc(_fmtMD(seg.date))}</span>
           <span class="fc2-flightno">${esc(seg.flightNo||'')}</span>
         </div>
         <div class="fc2-times-row">
@@ -4483,6 +4483,16 @@ function calcNights(checkin, checkout) {
   if (!a || !b) return 0;
   const diff = Math.round((b - a) / 86400000);
   return diff > 0 ? diff : 0;
+}
+
+/* 機票日期：只打 4 個數字（0109）時自動變成 01/09；本來就有斜線或有年份的不動 */
+function _fmtMD(v) {
+  const t = String(v || '').trim();
+  return /^\d{4}$/.test(t) ? t.slice(0, 2) + '/' + t.slice(2) : t;
+}
+function fmtFlightDate(el) {
+  const d = el.value.replace(/\D/g, '').slice(0, 4);
+  el.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
 }
 
 function fmtFlightPrice(el) {

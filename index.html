@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="icon-512.png?v=15">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=15">
   <title>旅遊誌</title>
-  <link rel="stylesheet" href="style.css?v=2026.12.19.4">
+  <link rel="stylesheet" href="style.css?v=2026.12.19.5">
 </head>
 <body>
 
@@ -282,7 +282,7 @@
         <div style="display:flex;gap:16px;padding:8px 0 0">
           <div style="flex:1">
             <div class="ff-label">日期</div>
-            <input class="ff-input" id="ff-ob-date" placeholder="MM/DD">
+            <input class="ff-input" id="ff-ob-date" placeholder="MM/DD" inputmode="numeric" oninput="fmtFlightDate(this)">
           </div>
           <div style="flex:1">
             <div class="ff-label">班機編號</div>
@@ -343,7 +343,7 @@
           <div style="display:flex;gap:16px;padding:8px 0 0">
             <div style="flex:1">
               <div class="ff-label">日期</div>
-              <input class="ff-input" id="ff-ib-date" placeholder="MM/DD">
+              <input class="ff-input" id="ff-ib-date" placeholder="MM/DD" inputmode="numeric" oninput="fmtFlightDate(this)">
             </div>
             <div style="flex:1">
               <div class="ff-label">班機編號</div>
@@ -1148,8 +1148,8 @@
   </div>
 </div>
 
-<script src="guide-bangkok.js?v=2026.12.19.4"></script>
-<script src="app.js?v=2026.12.19.4"></script>
+<script src="guide-bangkok.js?v=2026.12.19.5"></script>
+<script src="app.js?v=2026.12.19.5"></script>
 
 
 </body>
