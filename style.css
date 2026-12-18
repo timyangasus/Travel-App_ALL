@@ -4179,4 +4179,4 @@ textarea ~ .field-x {
 .info-list-hint:empty { display: none; }
 .info-list-label { flex: 0 1 auto; }
 .info-list-item > svg:last-child { margin-left: auto; }
-.info-list-hint + svg:last-child { margin-left: 0; }
+.info-list-hint:not(:empty) + svg:last-child { margin-left: 0; }
