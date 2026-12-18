@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.18.1';
+const APP_VERSION = '2026.12.18.2';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -629,7 +629,7 @@ function openTripFilterSheet() {
     const dateStr = tripDateDisplay(trip) || '';
     return `<div class="fsheet-row" style="cursor:pointer;align-items:center" onclick="toggleTripFilter('${trip.id}')">
       <div style="flex:1;min-width:0">
-        <div style="font-size:15px;color:#C9A84C;font-family:var(--mono);font-weight:700">${esc(dateStr)}</div>
+        <div style="font-size:15px;color:#4A6FDC;font-family:var(--mono);font-weight:700">${esc(dateStr)}</div>
         <div style="font-size:19px;font-weight:700;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(trip.name||'未命名')}</div>
       </div>
       <span id="tf-cb-${trip.id}" class="info-mod-cb${visible ? ' checked' : ''}">
@@ -746,7 +746,7 @@ function updateHomeSortBtn() {
   const btn = document.getElementById('home-sort-btn');
   if (!btn) return;
   // 上下雙箭頭圖示（Material「mobiledata_arrows」）
-  btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 0 24 24" width="28px" fill="#C9A84C"><path d="M8,9.98h2v7.17l1.55-1.55L13,17L9,21L5,17l1.45-1.4L8,17.15V9.98Zm8,4H14V6.8L12.4,8.4L11,7l4-4l4,4L17.6,8.4L16,6.8v7.17Z"/></svg>';
+  btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 0 24 24" width="28px" fill="#4A6FDC"><path d="M8,9.98h2v7.17l1.55-1.55L13,17L9,21L5,17l1.45-1.4L8,17.15V9.98Zm8,4H14V6.8L12.4,8.4L11,7l4-4l4,4L17.6,8.4L16,6.8v7.17Z"/></svg>';
   btn.title = _homeSortDir() < 0 ? '新到舊' : '舊到新';
 }
 function toggleHomeSort() {
@@ -791,7 +791,7 @@ function renderHomeTripList() {
     const dateStr = tripDateDisplay(trip) || '';
     const coverUrls = tripCovers(trip).map(resolvePhoto).filter(Boolean);
     const coverSlides = coverUrls.map((u, i) => `<div class="cover-slide${i === 0 ? ' visible' : ''}" style="background-image:url('${esc(u)}')"></div>`).join('');
-    const coverBg = 'background:#C9A84C';   // 底色；有照片時由上面的 .cover-slide 蓋住
+    const coverBg = 'background:#4A6FDC';   // 底色；有照片時由上面的 .cover-slide 蓋住
     return `
       <div class="home-trip-row" data-id="${trip.id}">
         <div class="home-trip-row-inner" onclick="openTrip('${trip.id}')">
@@ -939,7 +939,7 @@ function renderTripCoverSheet() {
   for (let i = 0; i < TRIP_COVER_MAX; i++) {
     if (i < covers.length) {
       const u = resolvePhoto(covers[i]);
-      html += `<div class="cover-slot" style="${u ? `background-image:url('${esc(u)}')` : 'background:#C9A84C'}"><button class="cover-slot-del" onclick="removeTripCover(${i})" aria-label="移除">×</button></div>`;
+      html += `<div class="cover-slot" style="${u ? `background-image:url('${esc(u)}')` : 'background:#4A6FDC'}"><button class="cover-slot-del" onclick="removeTripCover(${i})" aria-label="移除">×</button></div>`;
     } else {
       html += `<button class="cover-slot cover-slot-add" onclick="addTripCovers()" aria-label="新增封面照片">+</button>`;
     }
@@ -1706,12 +1706,9 @@ function migrateLegacyPhotos() {
     }, null, '開始轉存');
 }
 
-/* 圖示橙色(0) → 金色(1) 的漸層取色：行程時間軸用（上橙下金） */
-function gradGoldOrange(t, vivid) {
-  // vivid：文字用，飽和度高、比一般版深一些但不發灰
-  const a = vivid ? [236, 98, 12] : [238, 137, 69], b = vivid ? [192, 142, 0] : [212, 175, 55];
-  return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(',')})`;
-}
+/* 全站主色（藍）：行程時間軸、筆記標題等原本的橙→金漸層，現在統一用這個色 */
+const ACCENT = '#4A6FDC';
+function gradGoldOrange() { return ACCENT; }
 
 /* ─── Toast helper ─── */
 let _toastTimer = null;
@@ -1868,7 +1865,7 @@ function renderTimeline() {
     list.innerHTML = `<div class="timeline-empty">點 ＋ 新增行程</div>`;
     return;
   }
-  // 時間軸：圓點、時間、連接線由上到下從圖示的橙色漸變到金色
+  // 時間軸：圓點、時間、連接線統一用主色
   const tAt = i => evs.length > 1 ? i / (evs.length - 1) : 0;
   list.innerHTML = evs.map((ev, i) => {
     const c = gradGoldOrange(tAt(i)), cNext = gradGoldOrange(tAt(i + 1));
@@ -2572,7 +2569,7 @@ function renderExpenseList() {
   const totalAbs = Math.abs(total);
   document.getElementById('expense-total').textContent = `${total < 0 ? '-' : ''}${sym} ${totalAbs.toLocaleString()}`;
   const totalEl = document.getElementById('expense-total');
-  if (totalEl) totalEl.style.color = total < 0 ? '#E53E3E' : '#D4AF37';
+  if (totalEl) totalEl.style.color = total < 0 ? '#E53E3E' : '#4A6FDC';
   document.getElementById('expense-count').textContent = `${items.length} 筆記錄`;
 
   const allTotal = data.expenses.reduce((s, day) =>
@@ -2917,7 +2914,7 @@ function _mapUpdateSel() {
   if (!dd) return;
   dd.innerHTML = maps.map((m, i) => {
     const active = i === _mapIdx;
-    return '<div onclick="mapSelPick(' + i + ')" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-family:var(--mono);font-size:14px;color:' + (active ? '#D4AF37' : '#1A1A1A') + ';font-weight:' + (active ? 700 : 400) + ';cursor:pointer;border-bottom:0.5px solid #F0F0F0">' +
+    return '<div onclick="mapSelPick(' + i + ')" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-family:var(--mono);font-size:14px;color:' + (active ? '#4A6FDC' : '#1A1A1A') + ';font-weight:' + (active ? 700 : 400) + ';cursor:pointer;border-bottom:0.5px solid #F0F0F0">' +
       '<span>' + esc(m.name) + '</span>' +
       '<button onclick="event.stopPropagation();mapSelDel(' + i + ')" style="background:none;border:none;color:#CCC;font-size:18px;cursor:pointer;line-height:1;padding:0 0 0 12px">×</button>' +
       '</div>';
@@ -4383,7 +4380,7 @@ function renderFlightCards() {
           <div class="fc2-mid">
             <div class="fc2-dashes">
               <div class="fc2-dash"></div>
-              <svg class="fc2-plane" xmlns="http://www.w3.org/2000/svg" height="14px" viewBox="0 -960 960 960" width="14px" fill="#D4AF37"><path d="M280-80v-100l120-84v-144L80-280v-120l320-224v-176q0-33 23.5-56.5T480-880q33 0 56.5 23.5T560-800v176l320 224v120L560-408v144l120 84v100l-200-60-200 60Z"/></svg>
+              <svg class="fc2-plane" xmlns="http://www.w3.org/2000/svg" height="14px" viewBox="0 -960 960 960" width="14px" fill="#4A6FDC"><path d="M280-80v-100l120-84v-144L80-280v-120l320-224v-176q0-33 23.5-56.5T480-880q33 0 56.5 23.5T560-800v176l320 224v120L560-408v144l120 84v100l-200-60-200 60Z"/></svg>
               <div class="fc2-dash"></div>
             </div>
             ${calcFlightDuration(seg.fromTime, seg.toTime) ? `<div class="fc2-duration">${calcFlightDuration(seg.fromTime, seg.toTime)}</div>` : ''}
