@@ -3144,7 +3144,7 @@ canvas { display: block; width: 100%; height: 100%; }
   flex-direction: column;
   justify-content: flex-start;   /* 文字從照片最上緣開始 */
   align-self: stretch;
-  padding-top: 0;
+  padding-top: 5px;   /* 文字整塊比照片上緣再往下約 5px */
   margin-left: 5px;
 }
 
