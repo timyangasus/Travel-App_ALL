@@ -3979,7 +3979,7 @@ textarea ~ .field-x {
 .timeline-left { width: 20px; }
 .timeline-dot { width: 14px; height: 14px; border-width: 2.5px; }
 .timeline-line { width: 1px; background: #B9C7F5 !important; opacity: 1; margin-top: 4px; }
-.timeline-right { padding-bottom: 24px; }
+.timeline-right { padding-bottom: 32px; }
 .timeline-time-row { margin-bottom: 4px; }
 .timeline-time { font-size: 16px; font-weight: 600; }
 .timeline-title { font-size: 17px; font-weight: 700; color: var(--t1); letter-spacing: 0; margin-top: 0; }
