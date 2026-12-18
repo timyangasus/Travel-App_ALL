@@ -4106,7 +4106,6 @@ textarea ~ .field-x {
   max-height: 90vh; max-height: 90dvh;
   padding: 0; overflow: hidden;
 }
-.modal-overlay.kb-open .form-sheet { max-height: 96%; }
 .form-sheet .modal-handle { width: 36px; height: 4px; background: #C9CDD3; margin: 10px auto 0; flex-shrink: 0; }
 .form-head { position: relative; flex-shrink: 0; padding: 14px 64px 0; }   /* 左右各留 64，標題以整個視窗寬度置中 */
 .form-head .modal-title { padding: 0; font-size: 18px; font-weight: 600; color: var(--t1); letter-spacing: 0; line-height: 24px; text-align: center; }
@@ -4127,7 +4126,6 @@ textarea ~ .field-x {
   padding: 16px 20px calc(16px + var(--safe-bottom));
   background: #F6F7F9;
 }
-.modal-overlay.kb-open .form-foot { padding-bottom: 16px; }
 .form-foot .modal-btn {
   flex: 1; height: 48px; padding: 0; border-radius: 0;
   font-size: 16px; font-weight: 600;

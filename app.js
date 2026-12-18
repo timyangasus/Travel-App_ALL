@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.2';
+const APP_VERSION = '2026.12.20.3';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -6947,28 +6947,3 @@ document.addEventListener('DOMContentLoaded', () => {
     obs.observe(modal, { attributes: true, attributeFilter: ['class'] });
   });
 });
-
-
-
-/* ── 表單底部彈出視窗：鍵盤出現時，視窗貼齊可視區、輸入中的欄位捲入畫面 ── */
-(function () {
-  const vv = window.visualViewport;
-  function sync() {
-    const sheet = document.querySelector('.modal-overlay.open .form-sheet');
-    const box = sheet && sheet.closest('.modal-overlay');
-    document.querySelectorAll('.modal-overlay').forEach(o => {
-      if (o !== box) { o.style.top = ''; o.style.height = ''; o.style.bottom = ''; o.classList.remove('kb-open'); }
-    });
-    if (!box || !vv) return;
-    const kb = window.innerHeight - vv.height - vv.offsetTop;
-    if (kb > 80) { box.style.top = vv.offsetTop + 'px'; box.style.height = vv.height + 'px'; box.style.bottom = 'auto'; box.classList.add('kb-open'); }
-    else { box.style.top = ''; box.style.height = ''; box.style.bottom = ''; box.classList.remove('kb-open'); }
-  }
-  if (vv) { vv.addEventListener('resize', sync); vv.addEventListener('scroll', sync); }
-  document.addEventListener('focusin', e => {
-    const el = e.target;
-    if (!el.closest || !el.closest('.form-scroll')) return;
-    setTimeout(() => { sync(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 320);
-  });
-  document.addEventListener('focusout', () => setTimeout(sync, 120));
-})();
