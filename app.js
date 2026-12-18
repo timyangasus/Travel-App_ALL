@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.18.5';
+const APP_VERSION = '2026.12.18.6';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -761,25 +761,6 @@ function selectHomeYear(y) {
   renderHome();
 }
 
-/* 行程天數（由出發日、結束日算；算不出來就不顯示） */
-function _tripDaysCount(trip) {
-  const clean = d => (d || '').replace(/[（(][^）)]*[）)]/g, '').trim();
-  const a = clean(trip.startDate), b = clean(trip.endDate);
-  const ma = a.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
-  if (!ma) return 0;
-  const s0 = new Date(+ma[1], +ma[2] - 1, +ma[3]);
-  let e0 = null;
-  const mb = b.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
-  if (mb) e0 = new Date(+mb[1], +mb[2] - 1, +mb[3]);
-  else {
-    const mb2 = b.match(/(\d{1,2})\/(\d{1,2})/);
-    if (mb2) { e0 = new Date(s0.getFullYear(), +mb2[1] - 1, +mb2[2]); if (e0 < s0) e0 = new Date(s0.getFullYear() + 1, +mb2[1] - 1, +mb2[2]); }
-  }
-  if (!e0) return 0;
-  const n = Math.round((e0 - s0) / 86400000) + 1;
-  return n > 0 && n < 400 ? n : 0;
-}
-
 function renderHomeTripList() {
   const el = document.getElementById('home-trip-list');
   if (!el) return;
@@ -818,7 +799,6 @@ function renderHomeTripList() {
           <div class="home-trip-body" style="margin-left:5px">
             <div class="home-trip-date">${esc(dateStr)}</div>
             <div class="home-trip-name">${esc(trip.name || '未命名行程')}</div>
-            ${_tripDaysCount(trip) ? `<div class="home-trip-sub">${_tripDaysCount(trip)} 天</div>` : ''}
           </div>
           ${_tripDeleteMode ? `<button class="home-trip-del-x" onclick="event.stopPropagation();confirmDeleteTrip('${trip.id}')">×</button>` : ''}
         </div>
