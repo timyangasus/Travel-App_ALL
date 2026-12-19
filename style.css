@@ -4395,4 +4395,4 @@ textarea ~ .field-x {
 
 /* 住宿卡：晚數放最上方、加大；日期在下方 */
 .hotel2-info-top { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 4px; margin-bottom: 10px; }
-.hotel2-nights { font-size: 20px; font-weight: 700; color: var(--t1); line-height: 1.1; }
+.hotel2-nights { font-size: 17px; font-weight: 700; color: var(--t1); line-height: 1.1; }
