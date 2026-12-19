@@ -4213,7 +4213,7 @@ textarea ~ .field-x {
 .hp-a .hp-photo { left: 14.8cqw; top: 0; width: 85.2cqw; height: 33.8cqw; }
 .hp-a .hp-vdate { left: 4.6cqw; top: 23.5cqw; }
 .hp-a .hp-title { left: 14.8cqw; top: 31.8cqw; max-width: 80cqw; }
-.hp-a .hp-sub { right: 4.7cqw; top: 42.5cqw; }
+.hp-a .hp-sub { right: 4.7cqw; top: 36.5cqw; }
 .hp-a .hp-del { right: 0; top: 0; }
 
 /* B：照片靠左貼邊、右上月份日期（靠右）、白字標題在照片內左下、副標在右側同一列 */
@@ -4230,7 +4230,7 @@ textarea ~ .field-x {
 .hp-c .hp-photo { left: 19.1cqw; top: 0; width: 65cqw; height: 35.2cqw; }
 .hp-c .hp-vdate { left: 11.6cqw; top: 23cqw; }
 .hp-c .hp-title { left: 19.1cqw; top: 32.3cqw; max-width: 76cqw; }
-.hp-c .hp-sub { right: 4.7cqw; top: 39.4cqw; }
+.hp-c .hp-sub { right: 4.7cqw; top: 37.5cqw; }
 .hp-c .hp-del { left: 19.1cqw; top: 0; }
 
 /* D：寬扁的照片靠左貼邊、右上月份日期、白字標題在照片內左下、副標在下 */
@@ -4239,7 +4239,7 @@ textarea ~ .field-x {
 .hp-d .hp-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.42)); z-index: 1; pointer-events: none; }
 .hp-d .hp-date { right: 3.9cqw; top: 1.6cqw; }
 .hp-d .hp-title { left: 5.2cqw; top: 26.3cqw; max-width: 70cqw; font-size: 5.6cqw; color: #fff; z-index: 2; }
-.hp-d .hp-sub { left: 5.2cqw; top: 36cqw; }
+.hp-d .hp-sub { left: 5.2cqw; top: 34.5cqw; }
 .hp-d .hp-del { left: 0; top: 0; }
 
 /* 「風格」版型：非 4 個行程時，左右兩種排法交替；照片高度依行程數縮放（2～5 個剛好一個畫面） */
@@ -4249,13 +4249,13 @@ textarea ~ .field-x {
 .hp-qa .hp-photo { left: 14.5cqw; top: 0; width: 82.9cqw; height: var(--ph); }
 .hp-qa .hp-vdate { left: 3.4cqw; top: 17cqw; font-size: 2.7cqw; letter-spacing: 0.05em; z-index: 2; }
 .hp-qa .hp-title { left: 14.5cqw; top: calc(var(--ph) - 2.8cqw); max-width: 80cqw; }
-.hp-qa .hp-sub { right: 5.2cqw; top: calc(var(--ph) + 4.6cqw); }
+.hp-qa .hp-sub { right: 5.2cqw; top: calc(var(--ph) + 2.6cqw); }
 .hp-qa .hp-del { right: 0; top: 0; }
 .hp-qb .hp-photo { left: 0; top: 0; width: var(--bw); height: var(--phb); }
 .hp-qb .hp-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.42)); z-index: 1; pointer-events: none; }
 .hp-qb .hp-date { right: 5.2cqw; top: calc(3cqw + 30px); }
 .hp-qb .hp-title { left: 4.5cqw; bottom: 13.2cqw; max-width: calc(var(--bw) - 9cqw); color: #fff; z-index: 2; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.hp-qb .hp-sub { left: 5.2cqw; top: calc(var(--phb) + 4.6cqw); }
+.hp-qb .hp-sub { left: 5.2cqw; top: calc(var(--phb) + 2.6cqw); }
 .hp-qb .hp-del { left: 0; top: 0; }
 
 
@@ -4275,7 +4275,7 @@ textarea ~ .field-x {
 .hp-p1 .hp-photo { left: 17.1cqw; top: 0; width: 82.9cqw; height: 36.6cqw; }
 .hp-p1 .hp-vdate { left: 4.3cqw; top: 27cqw; transform: translateY(-50%) rotate(180deg); }
 .hp-p1 .hp-title { left: 17.1cqw; top: 34cqw; max-width: 78cqw; }
-.hp-p1 .hp-sub { right: 5.2cqw; top: 38.8cqw; }
+.hp-p1 .hp-sub { right: 5.2cqw; top: 38.2cqw; }
 .hp-p1 .hp-del { right: 0; top: 0; }
 
 /* p2：照片靠左貼邊（寬 65%）、月份日期在右邊靠左對齊、白字標題在照片內 */
@@ -4303,7 +4303,7 @@ textarea ~ .field-x {
 .hp-p4 .hp-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.42)); z-index: 1; pointer-events: none; }
 .hp-p4 .hp-vdate { left: 12cqw; top: 29.1cqw; transform: translateY(-100%) rotate(180deg); }
 .hp-p4 .hp-title { left: 23.5cqw; bottom: 8cqw; max-width: 68cqw; color: #fff; z-index: 2; }
-.hp-p4 .hp-sub { right: 5.2cqw; top: 32.5cqw; }
+.hp-p4 .hp-sub { right: 5.2cqw; top: 31.2cqw; }
 .hp-p4 .hp-del { left: 23.05cqw; top: 0; }
 
 /* p5：照片靠左貼邊（寬 70%）、月份日期在右上靠右、黑字標題壓在下緣 */
@@ -4311,7 +4311,7 @@ textarea ~ .field-x {
 .hp-p5 .hp-photo { left: 0; top: 0; width: 70cqw; height: 30.7cqw; }
 .hp-p5 .hp-date { right: 5.2cqw; top: 11.8cqw; }
 .hp-p5 .hp-title { left: 5.4cqw; top: 28cqw; max-width: 88cqw; }
-.hp-p5 .hp-sub { right: 5.2cqw; top: 34.2cqw; }
+.hp-p5 .hp-sub { right: 5.2cqw; top: 32.9cqw; }
 .hp-p5 .hp-del { left: 0; top: 0; }
 
 
@@ -4327,7 +4327,7 @@ textarea ~ .field-x {
 .hp-r1 .hp-photo { left: 17.1cqw; top: 0; width: 82.9cqw; height: 46.4cqw; }
 .hp-r1 .hp-vdate { left: 4.4cqw; top: 26.5cqw; transform: translateY(-50%) rotate(180deg); }
 .hp-r1 .hp-title { left: 17.1cqw; top: 42.5cqw; max-width: 80cqw; }
-.hp-r1 .hp-sub { right: 5.2cqw; top: 52.8cqw; }
+.hp-r1 .hp-sub { right: 5.2cqw; top: 49cqw; }
 .hp-r1 .hp-del { right: 0; top: 0; }
 
 /* r2：照片靠左貼邊（寬 58%）、月份日期在右邊靠左對齊、白字標題在照片內 */
@@ -4344,7 +4344,7 @@ textarea ~ .field-x {
 .hp-r3 .hp-photo { left: 25.6cqw; top: 0; width: 68cqw; height: 41cqw; }
 .hp-r3 .hp-vdate { left: 16.6cqw; top: 26.5cqw; transform: translateY(-50%) rotate(180deg); }
 .hp-r3 .hp-title { left: 25.6cqw; top: 39cqw; max-width: 72cqw; }
-.hp-r3 .hp-sub { right: 5.2cqw; top: 46.5cqw; }
+.hp-r3 .hp-sub { right: 5.2cqw; top: 43.7cqw; }
 .hp-r3 .hp-del { left: 25.6cqw; top: 0; }
 
 /* 4 個行程：盡量一頁放得下，底部留白縮小 */
