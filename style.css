@@ -4236,7 +4236,6 @@ textarea ~ .field-x {
 
 /* 「風格」版型：非 4 個行程時，左右兩種排法交替；照片高度依行程數縮放（2～5 個剛好一個畫面） */
 .home-trip-list.poster.n2 { --ph: 72cqw;   --phb: 60cqw;   --bw: 65cqw; }   /* 2 個行程：兩張加起來要放得進一個畫面，下面那張矮一點 */
-.home-trip-list.poster.n3 { --ph: 54.6cqw; --phb: 54.6cqw; --bw: 65cqw; }
 .hp-qa { height: calc(var(--ph) + 10.5cqw); margin-bottom: 0; }
 .hp-qb { height: calc(var(--phb) + 10.5cqw); margin-bottom: 0; }
 .hp-qa .hp-photo { left: 14.5cqw; top: 0; width: 85.5cqw; height: var(--ph); }
@@ -4304,3 +4303,36 @@ textarea ~ .field-x {
 .hp-p5 .hp-title { left: 5.4cqw; top: 28cqw; max-width: 88cqw; }
 .hp-p5 .hp-sub { right: 5.2cqw; top: 34.2cqw; }
 .hp-p5 .hp-del { left: 0; top: 0; }
+
+
+/* 「風格」版型：3 個行程（r1～r3），照附件量測 */
+.hp-r1, .hp-r2, .hp-r3 { margin-bottom: 0; }
+.hp-r1 .hp-vdate, .hp-r3 .hp-vdate { font-size: 2.5cqw; letter-spacing: 0.05em; z-index: 2; }
+.hp-r1 .hp-sub, .hp-r2 .hp-sub, .hp-r3 .hp-sub { font-size: 2.5cqw; }
+.hp-r2 .hp-mon { font-size: 5.8cqw; }
+.hp-r2 .hp-range { font-size: 3.6cqw; margin-top: 0.8cqw; }
+
+/* r1：照片靠右（寬 83%）、日期直排在左、黑字標題壓在下緣 */
+.hp-r1 { height: 66cqw; }
+.hp-r1 .hp-photo { left: 17.1cqw; top: 0; width: 82.9cqw; height: 52.9cqw; }
+.hp-r1 .hp-vdate { left: 4.4cqw; top: 30.3cqw; transform: translateY(-50%) rotate(180deg); }
+.hp-r1 .hp-title { left: 17.1cqw; top: 49cqw; max-width: 80cqw; }
+.hp-r1 .hp-sub { right: 5.2cqw; top: 59.3cqw; }
+.hp-r1 .hp-del { right: 0; top: 0; }
+
+/* r2：照片靠左貼邊（寬 58%）、月份日期在右邊靠左對齊、白字標題在照片內 */
+.hp-r2 { height: 64.8cqw; }
+.hp-r2 .hp-photo { left: 0; top: 0; width: 58.1cqw; height: 57.9cqw; }
+.hp-r2 .hp-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.42)); z-index: 1; pointer-events: none; }
+.hp-r2 .hp-date { left: 63.3cqw; top: 3.5cqw; text-align: left; }
+.hp-r2 .hp-title { left: 4.5cqw; bottom: 7.8cqw; max-width: 52cqw; color: #fff; z-index: 2; }
+.hp-r2 .hp-sub { left: 63.3cqw; top: 51.9cqw; }
+.hp-r2 .hp-del { left: 0; top: 0; }
+
+/* r3：照片置中偏右（寬 65%）、日期直排、黑字標題壓在下緣 */
+.hp-r3 { height: 60cqw; }
+.hp-r3 .hp-photo { left: 25.6cqw; top: 0; width: 65cqw; height: 46.6cqw; }
+.hp-r3 .hp-vdate { left: 16.6cqw; top: 30.4cqw; transform: translateY(-50%) rotate(180deg); }
+.hp-r3 .hp-title { left: 25.6cqw; top: 44.5cqw; max-width: 72cqw; }
+.hp-r3 .hp-sub { right: 5.2cqw; top: 53cqw; }
+.hp-r3 .hp-del { left: 25.6cqw; top: 0; }
