@@ -4234,12 +4234,12 @@ textarea ~ .field-x {
 .hp-c .hp-del { left: 19.1cqw; top: 0; }
 
 /* D：寬扁的照片靠左貼邊、右上月份日期、白字標題在照片內左下、副標在下 */
-.hp-d { height: 36cqw; }
-.hp-d .hp-photo { left: 0; top: 0; width: 77.2cqw; height: 29cqw; }
+.hp-d { height: 40cqw; }
+.hp-d .hp-photo { left: 0; top: 0; width: 77.2cqw; height: 33cqw; }
 .hp-d .hp-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.42)); z-index: 1; pointer-events: none; }
 .hp-d .hp-date { right: 3.9cqw; top: 1.6cqw; }
-.hp-d .hp-title { left: 5.2cqw; top: 22.3cqw; max-width: 70cqw; font-size: 5.6cqw; color: #fff; z-index: 2; }
-.hp-d .hp-sub { left: 5.2cqw; top: 32cqw; }
+.hp-d .hp-title { left: 5.2cqw; top: 26.3cqw; max-width: 70cqw; font-size: 5.6cqw; color: #fff; z-index: 2; }
+.hp-d .hp-sub { left: 5.2cqw; top: 36cqw; }
 .hp-d .hp-del { left: 0; top: 0; }
 
 /* 「風格」版型：非 4 個行程時，左右兩種排法交替；照片高度依行程數縮放（2～5 個剛好一個畫面） */
