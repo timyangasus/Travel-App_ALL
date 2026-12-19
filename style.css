@@ -4402,5 +4402,5 @@ textarea ~ .field-x {
 /* 只有 1 個行程：照片靠右貼邊、不縮小，並放大 2%（寬 87.2、3:2 → 高 58.1） */
 .home-trip-list.poster.n1 { --ph: 58.1cqw; }
 .home-trip-list.poster.n1 .hp-qa .hp-photo { left: 12.8cqw; width: 87.2cqw; }
-.home-trip-list.poster.n1 .hp-qa .hp-vdate { left: 8.9cqw; top: calc(17cqw - 30px); }
+.home-trip-list.poster.n1 .hp-qa .hp-vdate { left: 7.8cqw; top: calc(17cqw - 30px); }
 .home-trip-list.poster.n1 .hp-qa .hp-title { left: 12.8cqw; }
