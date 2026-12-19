@@ -4243,7 +4243,7 @@ textarea ~ .field-x {
 .hp-d .hp-del { left: 0; top: 0; }
 
 /* 「風格」版型：非 4 個行程時，左右兩種排法交替；照片高度依行程數縮放（2～5 個剛好一個畫面） */
-.home-trip-list.poster.n2 { --ph: 72cqw;   --phb: 60cqw;   --bw: 65cqw; }   /* 2 個行程：兩張加起來要放得進一個畫面，下面那張矮一點 */
+.home-trip-list.poster.n2 { --ph: 72cqw;   --phb: 66cqw;   --bw: 71.5cqw; }   /* 2 個行程：兩張加起來要放得進一個畫面，下面那張矮一點 */
 .hp-qa { height: calc(var(--ph) + 10.5cqw); margin-bottom: 0; }
 .hp-qb { height: calc(var(--phb) + 10.5cqw); margin-bottom: 0; }
 .hp-qa .hp-photo { left: 14.5cqw; top: 0; width: 85.5cqw; height: var(--ph); }
