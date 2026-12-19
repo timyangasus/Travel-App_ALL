@@ -4349,3 +4349,46 @@ textarea ~ .field-x {
 
 /* 4 個行程：盡量一頁放得下，底部留白縮小 */
 .home-trip-list.poster.n4 { padding-bottom: 2cqw; }
+
+
+/* ═══════════════════════════════════════════════════════════
+   機票頁：新版票卡（依附件）。.tk-*
+═══════════════════════════════════════════════════════════ */
+#screen-info-flight { background: var(--bg-soft); }
+.tk { position: relative; margin: 0 20px 20px; background: #fff; border-radius: 16px; overflow: hidden; cursor: pointer; font-family: var(--font-system); transition: opacity 0.12s; }
+.tk:first-child { margin-top: 24px; }
+.tk:active { opacity: 0.8; }
+.tk-head { position: relative; background: var(--brand); color: #fff; padding: 18px 17px 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; min-height: 77px; box-sizing: border-box; }
+.tk-head-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255,255,255,0.78); line-height: 1.2; }
+.tk-airline { font-size: 22px; font-weight: 700; line-height: 1.2; margin-top: 4px; }
+.tk-pnr-wrap { text-align: right; margin-right: 26px; }
+.tk-pnr { font-size: 20px; font-weight: 700; letter-spacing: 0.08em; line-height: 1.2; margin-top: 4px; font-family: var(--mono); }
+.tk-del.fc2-del { position: absolute; top: 4px; right: 6px; color: rgba(255,255,255,0.7); background: none; border: none; font-size: 16px; padding: 4px; line-height: 1; cursor: pointer; }
+.tk-seg { padding: 18px 17px 14px; }
+.tk-tag { font-size: 12px; font-weight: 700; color: var(--brand); letter-spacing: 0.02em; }
+.tk-date-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
+.tk-date { font-size: 13px; color: #8E9097; }
+.tk-flightno { font-size: 13px; font-weight: 700; color: #1A1A1A; }
+.tk-code-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 14px; }
+.tk-code { font-size: 46px; font-weight: 800; line-height: 1; color: #1A1A1A; letter-spacing: -0.01em; }
+.tk-line { flex: 1; display: flex; align-items: center; gap: 4px; color: var(--brand); min-width: 0; }
+.tk-line i { flex: 1; border-top: 1.5px dashed var(--brand); }
+.tk-plane { width: 16px; height: 16px; transform: rotate(90deg); flex-shrink: 0; }
+.tk-time-row { display: flex; justify-content: space-between; margin-top: 6px; }
+.tk-time { font-size: 24px; font-weight: 700; color: var(--brand); line-height: 1.1; }
+.tk-place-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; margin-top: 2px; }
+.tk-place { font-size: 13px; color: #8E9097; }
+.tk-place-r { text-align: right; }
+.tk-term { font-size: 11px; }
+.tk-dur { font-size: 13px; color: #8E9097; text-align: center; }
+.tk-meta { display: flex; justify-content: space-between; margin-top: 12px; font-size: 14px; color: #1A1A1A; }
+.tk-tear { position: relative; height: 1px; margin: 4px 0; }
+.tk-tear span { position: absolute; left: 30px; right: 30px; top: 0; border-top: 1.5px dashed #DDE0E6; }
+.tk-tear::before, .tk-tear::after { content: ''; position: absolute; top: 50%; width: 22px; height: 22px; background: var(--bg-soft); border-radius: 50%; transform: translateY(-50%); }
+.tk-tear::before { left: -11px; }
+.tk-tear::after { right: -11px; }
+.tk-foot { margin: 8px 17px 0; padding: 14px 0 18px; border-top: 1px solid #ECEEF2; }
+.tk-fare { display: flex; justify-content: space-between; align-items: center; }
+.tk-fare-label { font-size: 12px; color: #8E9097; }
+.tk-fare-val { font-size: 25px; font-weight: 700; color: var(--brand); }
+.tk-url { margin-top: 8px; text-align: right; font-size: 12px; color: #8E9097; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

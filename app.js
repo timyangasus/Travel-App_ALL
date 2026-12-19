@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.23';
+const APP_VERSION = '2026.12.20.24';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -4499,76 +4499,64 @@ function renderFlightCards() {
     el.innerHTML = `<div class="list-empty"></div>`;
     return;
   }
+  const PLANE = `<svg class="tk-plane" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M280-80v-100l120-84v-144L80-280v-120l320-224v-176q0-33 23.5-56.5T480-880q33 0 56.5 23.5T560-800v176l320 224v120L560-408v144l120 84v100l-200-60-200 60Z"/></svg>`;
   const renderSeg = (seg, label) => {
     if (!seg) return '';
-    const airportRow = (code, name, terminal, alignRight) => {
-      const cls = alignRight ? 'fc2-airport-right' : '';
-      return `<div class="fc2-airport-wrap ${cls}">
-        ${code ? `<span class="fc2-code">${esc(code)}</span>` : ''}
-        <span class="fc2-aname">${esc(name||'')}</span>
-        ${terminal ? `<span class="fc2-terminal">Terminal ${esc(terminal)}</span>` : ''}
-      </div>`;
+    const place = (name, terminal) => {
+      const nm = esc(name || '');
+      return nm + (terminal ? `<span class="tk-term"> 航廈 ${esc(terminal)}</span>` : '');
     };
+    const dur = calcFlightDuration(seg.fromTime, seg.toTime);
     return `
-      <div class="fc2-seg">
-        <div class="fc2-seg-tag">${label}</div>
-        <div class="fc2-date-row">
-          <span>${esc(_fmtMD(seg.date))}</span>
-          <span class="fc2-flightno">${esc(seg.flightNo||'')}</span>
+      <div class="tk-seg">
+        <div class="tk-tag">${label}</div>
+        <div class="tk-date-row">
+          <span class="tk-date">${esc(_fmtMD(seg.date))}</span>
+          <span class="tk-flightno">${esc(seg.flightNo || '')}</span>
         </div>
-        <div class="fc2-times-row">
-          <span class="fc2-time">${esc(seg.fromTime||'')}</span>
-          <div class="fc2-mid">
-            <div class="fc2-dashes">
-              <div class="fc2-dash"></div>
-              <svg class="fc2-plane" xmlns="http://www.w3.org/2000/svg" height="14px" viewBox="0 -960 960 960" width="14px" fill="#4A6FDC"><path d="M280-80v-100l120-84v-144L80-280v-120l320-224v-176q0-33 23.5-56.5T480-880q33 0 56.5 23.5T560-800v176l320 224v120L560-408v144l120 84v100l-200-60-200 60Z"/></svg>
-              <div class="fc2-dash"></div>
-            </div>
-            ${calcFlightDuration(seg.fromTime, seg.toTime) ? `<div class="fc2-duration">${calcFlightDuration(seg.fromTime, seg.toTime)}</div>` : ''}
-          </div>
-          <span class="fc2-time fc2-time-right">${esc(seg.toTime||'')}</span>
+        <div class="tk-code-row">
+          <span class="tk-code">${esc(seg.fromCode || '')}</span>
+          <div class="tk-line"><i></i>${PLANE}<i></i></div>
+          <span class="tk-code">${esc(seg.toCode || '')}</span>
         </div>
-        <div class="fc2-airports">
-          ${airportRow(seg.fromCode, seg.fromName, seg.fromTerminal, false)}
-          ${airportRow(seg.toCode,   seg.toName,   seg.toTerminal,   true)}
+        <div class="tk-time-row">
+          <span class="tk-time">${esc(seg.fromTime || '')}</span>
+          <span class="tk-time">${esc(seg.toTime || '')}</span>
         </div>
-        ${(seg.baggage||seg.seat) ? `
-        <div class="fc2-meta">
-          ${seg.baggage ? `<div class="fc2-meta-item"><span class="fc2-meta-label">行李</span><span class="fc2-meta-val">${esc(seg.baggage)} kg</span></div>` : '<div></div>'}
-          ${seg.seat    ? `<div class="fc2-meta-item" style="align-items:flex-end"><span class="fc2-meta-label">座位</span><span class="fc2-meta-val">${esc(seg.seat)}</span></div>` : ''}
+        <div class="tk-place-row">
+          <span class="tk-place">${place(seg.fromName, seg.fromTerminal)}</span>
+          <span class="tk-dur">${dur}</span>
+          <span class="tk-place tk-place-r">${place(seg.toName, seg.toTerminal)}</span>
+        </div>
+        ${(seg.baggage || seg.seat) ? `
+        <div class="tk-meta">
+          <span>${seg.baggage ? `行李 ${esc(seg.baggage)} kg` : ''}</span>
+          <span>${seg.seat ? `座位 ${esc(seg.seat)}` : ''}</span>
         </div>` : ''}
       </div>`;
   };
 
   el.innerHTML = data.flights.map(f => {
-    const hostname = (() => { try { return new URL(f.url||'').hostname.replace(/^www\./,''); } catch(e) { return f.url||''; } })();
-    const ibSeg = f.inbound ? renderSeg(f.inbound, '回程') : '';
-    const tear  = f.inbound ? `
-      <div class="fc2-tear">
-        <div class="fc2-tear-line"></div>
-      </div>` : '';
+    const host = (() => { try { return new URL(f.url || '').hostname.replace(/^www\./, ''); } catch (e) { return f.url || ''; } })();
     return `
-    <div class="fc2" onclick="openFlightSheet(${f.id})">
-      <div class="fc2-head">
-        <div>
-          <div class="fc2-pnr-label">訂位代號</div>
-          <div class="fc2-pnr">${esc(f.pnr||'—')}</div>
+    <div class="tk" onclick="openFlightSheet(${f.id})">
+      <div class="tk-head">
+        <div class="tk-airline-wrap">
+          <div class="tk-head-label">AIRLINE</div>
+          <div class="tk-airline">${esc(f.airline || '—')}</div>
         </div>
-        <div class="fc2-airline-block">
-          <div class="fc2-pnr-label" style="text-align:right">航空公司</div>
-          <div class="fc2-airline-name">${esc(f.airline||'')}</div>
+        <div class="tk-pnr-wrap">
+          <div class="tk-head-label">訂位代號</div>
+          <div class="tk-pnr">${esc(f.pnr || '—')}</div>
         </div>
-        <button class="fc2-del" onclick="event.stopPropagation();deleteFlightCard(${f.id})">×</button>
+        <button class="fc2-del tk-del" onclick="event.stopPropagation();deleteFlightCard(${f.id})">×</button>
       </div>
-      <div class="fc2-body">
-        ${renderSeg(f.outbound, '去程')}
-        ${tear}
-        ${ibSeg}
-      </div>
+      ${renderSeg(f.outbound, '去程 OUTBOUND')}
+      ${f.inbound ? `<div class="tk-tear"><span></span></div>${renderSeg(f.inbound, '回程 RETURN')}` : ''}
       ${(f.price || f.url) ? `
-      <div class="fc2-bottom-row">
-        ${f.price ? `<div class="fc2-price-cell${f.url ? ' fc2-price-has-url' : ''}"><div class="fc2-price-label">票價</div><div class="fc2-price-val">NT$ ${parseInt(f.price).toLocaleString()}</div></div>` : ''}
-        ${f.url ? `<div class="fc2-url-cell" onclick="event.stopPropagation();window.open('${esc(f.url)}','_blank')">${(() => { try { return new URL(f.url).hostname.replace(/^www\./, ''); } catch(e) { return f.url; } })()}</div>` : ''}
+      <div class="tk-foot">
+        ${f.price ? `<div class="tk-fare"><span class="tk-fare-label">票價 FARE</span><span class="tk-fare-val">NT$ ${parseInt(f.price).toLocaleString()}</span></div>` : ''}
+        ${f.url ? `<div class="tk-url" onclick="event.stopPropagation();window.open('${esc(f.url)}','_blank')">${esc(host)}</div>` : ''}
       </div>` : ''}
     </div>`;
   }).join('');
