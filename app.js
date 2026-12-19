@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.6';
+const APP_VERSION = '2026.12.20.9';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -786,6 +786,12 @@ function renderHomeTripList() {
     return;
   }
 
+  el.classList.toggle('poster', getYearLayout(_homeYear) === 'poster');
+  if (getYearLayout(_homeYear) === 'poster') {
+    el.classList.remove('compact');
+    renderHomePoster(el, trips);
+    return;
+  }
   el.classList.toggle('compact', trips.length >= 6);
   el.innerHTML = '<div class="home-trip-list-topline"></div>' + trips.map(trip => {
     const dateStr = tripDateDisplay(trip) || '';
@@ -823,6 +829,114 @@ function renderHomeTripList() {
     scroll._resizeHandler = updateScroll;
     window.addEventListener('resize', scroll._resizeHandler);
   }, 50);
+}
+
+/* ═══════════════════════════════════════
+   首頁版型（每個年份各自選擇）
+   新增版型：在 HOME_LAYOUTS 加一筆，並在 renderHomeTripList 依 id 分派到對應的 render 函式
+═══════════════════════════════════════ */
+const HOME_LAYOUTS = [
+  { id: 'list',   name: '清單' },
+  { id: 'poster', name: '風格' },
+];
+const HOME_POSTER_MAX = 8;   // 「風格」版型最多 8 個行程，超過自動用清單
+function visibleTripCount(year) {
+  const hidden = getHiddenTrips();
+  return (meta.trips || []).filter(t => tripYear(t) === year && !hidden.includes(t.id)).length;
+}
+function getYearLayout(year) {
+  const id = (meta.homeLayouts || {})[year];
+  const chosen = HOME_LAYOUTS.some(l => l.id === id) ? id : 'list';
+  if (chosen === 'poster' && visibleTripCount(year) > HOME_POSTER_MAX) return 'list';
+  return chosen;
+}
+function openHomeLayoutSheet() {
+  const cur = getYearLayout(_homeYear);
+  const over = visibleTripCount(_homeYear) > HOME_POSTER_MAX;
+  document.getElementById('home-layout-title').textContent = `${_homeYear} 年的首頁版型` + (over ? `（超過 ${HOME_POSTER_MAX} 個行程，自動使用清單）` : '');
+  document.getElementById('home-layout-list').innerHTML = HOME_LAYOUTS.map(l => `
+    <button class="action-sheet-btn" onclick="setYearLayout('${l.id}')" style="justify-content:space-between">
+      <span>${esc(l.name)}</span>
+      ${l.id === cur ? '<svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px" fill="#4A6FDC"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>' : ''}
+    </button>`).join('');
+  document.getElementById('modal-home-layout').classList.add('open');
+}
+function setYearLayout(id) {
+  if (!meta.homeLayouts) meta.homeLayouts = {};
+  meta.homeLayouts[_homeYear] = id;
+  saveMeta();
+  closeActionSheet('modal-home-layout');
+  _tripDeleteMode = false;
+  renderHomeTripList();
+}
+
+/* 行程的起訖日期（Date）；結束日期缺年份時沿用開始年份，跨年則 +1 */
+function tripStartEnd(trip) {
+  const y = tripYear(trip);
+  const parse = (str, baseY) => {
+    str = (str || '').replace(/[（(][^）)]*[）)]/g, '').trim();
+    let m = str.match(/(\d{4})\/(\d{1,2})\/(\d{1,2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = str.match(/(\d{1,2})\/(\d{1,2})/);
+    if (m) return new Date(baseY, +m[1] - 1, +m[2]);
+    return null;
+  };
+  let s = parse(trip.startDate, y);
+  let e = parse(trip.endDate, y);
+  if (!e) {
+    try {
+      const td = JSON.parse(localStorage.getItem(TRIP_PREFIX + trip.id) || 'null');
+      const last = td?.days?.[td.days.length - 1]?.banner?.date;
+      if (last) e = parse(last, y);
+    } catch (err) {}
+  }
+  if (s && e && e < s) e = new Date(e.getFullYear() + 1, e.getMonth(), e.getDate());
+  return { s, e: e || s };
+}
+function tripDayCount(trip) {
+  const { s, e } = tripStartEnd(trip);
+  if (s && e) return Math.round((e - s) / 86400000) + 1;
+  try { return JSON.parse(localStorage.getItem(TRIP_PREFIX + trip.id) || 'null')?.days?.length || 0; } catch (err) { return 0; }
+}
+
+/* 「風格」版型：四種排法依序循環 */
+function renderHomePoster(el, trips) {
+  const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const p2 = n => String(n).padStart(2, '0');
+  const n = trips.length;
+  // 4 個行程：四種排法（a b c d）；其他數量：左右兩種交替（qa／qb），照片高度依行程數縮放，2～5 個剛好一個畫面，6～8 個往下捲
+  const cnt = n === 4 ? 'n4' : n <= 2 ? 'n2' : n === 3 ? 'n3' : 'n5';
+  el.classList.remove('n2', 'n3', 'n4', 'n5');
+  el.classList.add(cnt);
+  el.innerHTML = trips.map((trip, i) => {
+    const kind = n === 4 ? 'abcd'[i % 4] : (i % 2 === 0 ? 'qa' : 'qb');
+    const { s, e } = tripStartEnd(trip);
+    let mon = '', range = '', vert = '';
+    if (s) {
+      const sameMonth = !e || (e.getMonth() === s.getMonth() && e.getFullYear() === s.getFullYear());
+      const endTxt = !e ? '' : (sameMonth ? p2(e.getDate()) : `${MON[e.getMonth()]} ${p2(e.getDate())}`);
+      mon = MON[s.getMonth()];
+      range = p2(s.getDate()) + (endTxt && !(sameMonth && e.getDate() === s.getDate()) ? ` — ${endTxt}` : '');
+      vert = `${mon} ${range}`;
+    }
+    const days = tripDayCount(trip);
+    const subText = [trip.sub, days > 0 ? `${days} ${days === 1 ? 'day' : 'days'}` : ''].filter(Boolean).join(' · ');
+    const coverUrls = tripCovers(trip).map(resolvePhoto).filter(Boolean);
+    const slides = coverUrls.map((u, k) => `<div class="cover-slide${k === 0 ? ' visible' : ''}" style="background-image:url('${esc(u)}')"></div>`).join('');
+    const dateBlock = (kind === 'a' || kind === 'c' || kind === 'qa')
+      ? `<div class="hp-vdate">${esc(vert)}</div>`
+      : `<div class="hp-date"><div class="hp-mon">${esc(mon)}</div><div class="hp-range">${esc(range)}</div></div>`;
+    return `
+      <div class="hp-item hp-${kind}" onclick="openTrip('${trip.id}')">
+        <div class="hp-photo" style="background:#E8E8E8" onclick="event.stopPropagation();openTripCoverPicker('${trip.id}')">${slides}</div>
+        ${dateBlock}
+        <div class="hp-title">${esc(trip.name || '未命名行程')}</div>
+        <div class="hp-sub">${esc(subText)}</div>
+        ${_tripDeleteMode ? `<button class="hp-del" onclick="event.stopPropagation();confirmDeleteTrip('${trip.id}')">×</button>` : ''}
+      </div>`;
+  }).join('');
+  startHomeCoverSlideshow();
+  initHomeYearSwipe();
 }
 
 function openHomeMoreSheet() {
@@ -990,7 +1104,7 @@ let _homeCoverTimers = [];
 function stopHomeCoverSlideshow() { _homeCoverTimers.forEach(clearTimeout); _homeCoverTimers = []; }
 function startHomeCoverSlideshow() {
   stopHomeCoverSlideshow();
-  document.querySelectorAll('.home-trip-cover').forEach(c => {
+  document.querySelectorAll('.home-trip-cover, .hp-photo').forEach(c => {
     const slides = [...c.querySelectorAll('.cover-slide')];
     if (slides.length < 2) return;
     let idx = Math.floor(Math.random() * slides.length);
@@ -1013,6 +1127,7 @@ let _tfCurrencyCode = 'TWD';
 function openTripSheet() {
   _tfCurrencyCode = 'TWD';
   document.getElementById('tf-name').value = '';
+  const _tfSub = document.getElementById('tf-sub'); if (_tfSub) _tfSub.value = '';
   document.getElementById('tf-dates').value = '';
   document.getElementById('tf-currency-display').textContent = 'NT$ 新台幣';
   document.getElementById('modal-trip-sheet').classList.add('open');
@@ -1121,6 +1236,8 @@ function saveTripSheet() {
 
   const id = genId();
   const newTrip = { id, name, startDate, endDate, currency: _tfCurrencyCode, coverImg: '' };
+  const subVal = (document.getElementById('tf-sub')?.value || '').trim();
+  if (subVal) newTrip.sub = subVal;
   meta.trips.push(newTrip);
   saveMeta();
 
@@ -4748,6 +4865,8 @@ function renderSettings() {
   const s = data.settings;
   const nameEl = document.getElementById('set-trip-name');
   if (nameEl) nameEl.value = s.tripName || '';
+  const subEl = document.getElementById('set-trip-sub');
+  if (subEl) subEl.value = (meta.trips || []).find(t => t.id === currentTripId)?.sub || '';
   const datesEl = document.getElementById('set-trip-dates');
   if (datesEl) datesEl.value = s.tripDates || '';
   // Geo text
@@ -5937,23 +6056,47 @@ async function searchWeatherCity() {
   confirmEl.style.display = 'none';
   _pendingWeatherCity = null;
   try {
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=zh&format=json&fuzzy=true`;
-    const res = await fetch(url);
-    const json = await res.json();
-    if (!json.results?.length) {
-      statusEl.textContent = '找不到此地點，試試其他拼法';
+    // 主要用 OpenStreetMap 地名搜尋：支援繁體中文、「國家 城市」這種寫法（例如「埃及 開羅」）
+    // 失敗時才退回 Open-Meteo（只比對單一地名，不吃繁體）
+    let list = [];
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=jsonv2&limit=8&accept-language=zh-TW&addressdetails=1`;
+      const res = await fetch(url);
+      const arr = await res.json();
+      const seen = new Set();
+      arr.forEach(r => {
+        const ad = r.address || {};
+        const name = r.name || ad.city || ad.town || ad.village || ad.state || ad.country || r.display_name.split(',')[0];
+        const lastName = s => String(s || '').split(/[;/]/).pop().trim();   // 「美国;美國」只留最後一個（繁體）
+        const region = lastName(ad.state || ad.county || ad.region);
+        const country = lastName(ad.country);
+        const label = [name, region !== name ? region : '', country !== name ? country : ''].filter(Boolean).join('，');
+        if (seen.has(label)) return;          // 同一個地點的多筆邊界資料只留一筆
+        seen.add(label);
+        list.push({ name, label, latitude: parseFloat(r.lat), longitude: parseFloat(r.lon) });
+      });
+    } catch (e) { list = []; }
+    if (!list.length) {
+      const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=zh&format=json&fuzzy=true`;
+      const res = await fetch(url);
+      const json = await res.json();
+      list = (json.results || []).map(r => ({
+        name: r.name,
+        label: [r.name, r.admin1, r.country].filter(Boolean).join('，'),
+        latitude: r.latitude, longitude: r.longitude
+      }));
+    }
+    if (!list.length) {
+      statusEl.textContent = '找不到此地點，試試其他寫法（例如「埃及 開羅」或英文）';
       return;
     }
     statusEl.textContent = '';
-    // 顯示最多5個結果讓用戶選
-    resultsEl.innerHTML = json.results.map((r, i) => {
-      const label = [r.name, r.admin1, r.country].filter(Boolean).join('，');
+    resultsEl.innerHTML = list.map((r, i) => {
       return `<div onclick="selectWeatherResult(${i})" data-idx="${i}"
         style="padding:12px 14px;border:1.5px solid #EBEBEB;margin-bottom:6px;cursor:pointer;font-family:var(--mono);font-size:14px;color:#1A1A1A;-webkit-tap-highlight-color:transparent"
-        id="weather-result-${i}">${label}</div>`;
+        id="weather-result-${i}">${esc(r.label)}</div>`;
     }).join('');
-    // 存結果供選擇
-    window._weatherResults = json.results;
+    window._weatherResults = list;
   } catch(e) {
     statusEl.textContent = '搜尋失敗，請確認網路連線';
   }
@@ -6125,7 +6268,11 @@ function saveSettings() {
 
   // Sync back to meta
   const trip = meta.trips.find(t => t.id === currentTripId);
-  if (trip) trip.name = data.settings.tripName;
+  if (trip) {
+    trip.name = data.settings.tripName;
+    const sub = document.getElementById('set-trip-sub')?.value.trim() || '';
+    if (sub) trip.sub = sub; else delete trip.sub;
+  }
   saveMeta();
 
   // Sync days if dates changed

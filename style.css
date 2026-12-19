@@ -4180,3 +4180,73 @@ textarea ~ .field-x {
 .info-list-label { flex: 0 1 auto; }
 .info-list-item > svg:last-child { margin-left: auto; }
 .info-list-hint:not(:empty) + svg:last-child { margin-left: 0; }
+
+
+/* ═══════════════════════════════════════════════════════════
+   首頁版型「風格」（.home-trip-list.poster）
+   尺寸全部用容器寬度 cqw（1cqw ＝ 畫面寬度的 1%），照附件比例排版
+═══════════════════════════════════════════════════════════ */
+.home-trip-list.poster { container-type: inline-size; padding: 4cqw 0 8cqw; }
+.hp-item { position: relative; margin-bottom: 7cqw; cursor: pointer; font-family: var(--mono); }
+.hp-photo { position: absolute; overflow: hidden; background: #E8E8E8; }
+.hp-photo .cover-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.8s ease; }
+.hp-photo .cover-slide.visible { opacity: 1; }
+.hp-title { position: absolute; font-size: 6.2cqw; font-weight: 700; line-height: 1.15; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1A1A1A; }
+.hp-sub { position: absolute; font-size: 2.9cqw; font-weight: 400; color: #8E8E93; white-space: nowrap; }
+.hp-vdate { position: absolute; font-size: 3.2cqw; font-weight: 700; color: var(--brand); letter-spacing: 0.08em; white-space: nowrap;
+  writing-mode: vertical-rl; transform: rotate(180deg); }
+.hp-date { position: absolute; text-align: right; }
+.hp-mon { font-size: 7cqw; font-weight: 700; color: var(--brand); line-height: 1; }
+.hp-range { font-size: 3.6cqw; font-weight: 700; color: #1A1A1A; line-height: 1.3; margin-top: 1.2cqw; }
+.hp-del { position: absolute; z-index: 3; width: 9cqw; height: 9cqw; min-width: 32px; min-height: 32px; background: #1A1A1A; color: #fff; border: none; font-size: 18px; line-height: 1; cursor: pointer; }
+
+/* A：照片靠右、日期直排在左、黑字標題壓在照片下緣 */
+.hp-a { height: 56cqw; }
+.hp-a .hp-photo { left: 14.5cqw; top: 0; width: 85.5cqw; height: 42.7cqw; }
+.hp-a .hp-vdate { left: 3.4cqw; top: 8cqw; }
+.hp-a .hp-title { left: 14.5cqw; top: 38.6cqw; max-width: 80cqw; }
+.hp-a .hp-sub { right: 5.2cqw; top: 49.5cqw; }
+.hp-a .hp-del { right: 0; top: 0; }
+
+/* B：照片靠左貼邊、右上大月份、白字標題在照片內 */
+.hp-b { height: 49cqw; }
+.hp-b .hp-photo { left: 0; top: 0; width: 47.8cqw; height: 47.7cqw; }
+.hp-b .hp-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.42)); z-index: 1; pointer-events: none; }
+.hp-b .hp-date { right: 5.2cqw; top: 4.2cqw; }
+.hp-b .hp-title { left: 4cqw; bottom: 3.6cqw; max-width: 40cqw; color: #fff; z-index: 2; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.hp-b .hp-sub { left: 53cqw; bottom: 3.9cqw; }
+.hp-b .hp-del { left: 0; top: 0; }
+
+/* C：照片置中偏右、日期直排、黑字標題壓在下緣 */
+.hp-c { height: 54cqw; }
+.hp-c .hp-photo { left: 18.9cqw; top: 0; width: 64.8cqw; height: 44.3cqw; }
+.hp-c .hp-vdate { left: 11.2cqw; top: 9cqw; }
+.hp-c .hp-title { left: 18.9cqw; top: 40.3cqw; max-width: 76cqw; }
+.hp-c .hp-sub { right: 5.2cqw; top: 51cqw; }
+.hp-c .hp-del { left: 18.9cqw; top: 0; }
+
+/* D：寬扁的照片靠左貼邊、右上月份、白字標題在照片內、副標在下 */
+.hp-d { height: 36cqw; }
+.hp-d .hp-photo { left: 0; top: 0; width: 76.9cqw; height: 29cqw; }
+.hp-d .hp-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.42)); z-index: 1; pointer-events: none; }
+.hp-d .hp-date { right: 4.4cqw; top: 0; }
+.hp-d .hp-title { left: 5cqw; bottom: 10.2cqw; max-width: 68cqw; color: #fff; z-index: 2; }
+.hp-d .hp-sub { left: 5.2cqw; top: 32cqw; }
+.hp-d .hp-del { left: 0; top: 0; }
+
+/* 「風格」版型：非 4 個行程時，左右兩種排法交替；照片高度依行程數縮放（2～5 個剛好一個畫面） */
+.home-trip-list.poster.n2 { --ph: 85cqw;   --bw: 65cqw; }
+.home-trip-list.poster.n3 { --ph: 54.6cqw; --bw: 65cqw; }
+.home-trip-list.poster.n5 { --ph: 28.7cqw; --bw: 54.7cqw; }
+.hp-qa, .hp-qb { height: calc(var(--ph) + 10.5cqw); margin-bottom: 0; }
+.hp-qa .hp-photo { left: 14.5cqw; top: 0; width: 85.5cqw; height: var(--ph); }
+.hp-qa .hp-vdate { left: 3.4cqw; top: 17cqw; font-size: 2.7cqw; letter-spacing: 0.05em; z-index: 2; }
+.hp-qa .hp-title { left: 14.5cqw; top: calc(var(--ph) - 2.8cqw); max-width: 80cqw; }
+.hp-qa .hp-sub { right: 5.2cqw; top: calc(var(--ph) + 4.6cqw); }
+.hp-qa .hp-del { right: 0; top: 0; }
+.hp-qb .hp-photo { left: 0; top: 0; width: var(--bw); height: var(--ph); }
+.hp-qb .hp-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.42)); z-index: 1; pointer-events: none; }
+.hp-qb .hp-date { right: 5.2cqw; top: 3cqw; }
+.hp-qb .hp-title { left: 4.5cqw; bottom: 13.2cqw; max-width: calc(var(--bw) - 9cqw); color: #fff; z-index: 2; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.hp-qb .hp-sub { left: 5.2cqw; top: calc(var(--ph) + 4.6cqw); }
+.hp-qb .hp-del { left: 0; top: 0; }
