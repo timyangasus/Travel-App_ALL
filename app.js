@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.30';
+const APP_VERSION = '2026.12.20.31';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -840,8 +840,8 @@ function updateHomeScrollLock() {
    新增版型：在 HOME_LAYOUTS 加一筆，並在 renderHomeTripList 依 id 分派到對應的 render 函式
 ═══════════════════════════════════════ */
 const HOME_LAYOUTS = [
-  { id: 'list',   name: '清單' },
   { id: 'poster', name: '風格' },
+  { id: 'list',   name: '清單' },
 ];
 const HOME_POSTER_MAX = 8;   // 「風格」版型最多 8 個行程，超過自動用清單
 function visibleTripCount(year) {
@@ -850,7 +850,7 @@ function visibleTripCount(year) {
 }
 function getYearLayout(year) {
   const id = (meta.homeLayouts || {})[year];
-  const chosen = HOME_LAYOUTS.some(l => l.id === id) ? id : 'list';
+  const chosen = HOME_LAYOUTS.some(l => l.id === id) ? id : HOME_LAYOUTS[0].id;   // 沒選過就用第一個（風格）
   if (chosen === 'poster' && visibleTripCount(year) > HOME_POSTER_MAX) return 'list';
   return chosen;
 }
