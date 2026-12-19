@@ -4209,28 +4209,28 @@ textarea ~ .field-x {
 .hp-b .hp-range, .hp-d .hp-range { font-size: 3.5cqw; margin-top: 0.8cqw; }
 
 /* A：照片靠右、日期直排在左、黑字標題壓在照片下緣 */
-.hp-a { height: 49.4cqw; }
-.hp-a .hp-photo { left: 14.8cqw; top: 0; width: 85.2cqw; height: 36.3cqw; }
-.hp-a .hp-vdate { left: 4.6cqw; top: 24.8cqw; }
-.hp-a .hp-title { left: 14.8cqw; top: 34.3cqw; max-width: 80cqw; }
-.hp-a .hp-sub { right: 4.7cqw; top: 45cqw; }
+.hp-a { height: 46.9cqw; }
+.hp-a .hp-photo { left: 14.8cqw; top: 0; width: 85.2cqw; height: 33.8cqw; }
+.hp-a .hp-vdate { left: 4.6cqw; top: 23.5cqw; }
+.hp-a .hp-title { left: 14.8cqw; top: 31.8cqw; max-width: 80cqw; }
+.hp-a .hp-sub { right: 4.7cqw; top: 42.5cqw; }
 .hp-a .hp-del { right: 0; top: 0; }
 
 /* B：照片靠左貼邊、右上月份日期（靠右）、白字標題在照片內左下、副標在右側同一列 */
-.hp-b { height: 47.5cqw; }
-.hp-b .hp-photo { left: 0; top: 0; width: 48.2cqw; height: 40.5cqw; }
+.hp-b { height: 45cqw; }
+.hp-b .hp-photo { left: 0; top: 0; width: 48.2cqw; height: 38cqw; }
 .hp-b .hp-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.42)); z-index: 1; pointer-events: none; }
 .hp-b .hp-date { right: calc(4.8cqw + 50px); top: calc(3cqw + 20px); }
-.hp-b .hp-title { left: 4.5cqw; top: 32.6cqw; max-width: 42cqw; font-size: 5.2cqw; color: #fff; z-index: 2; }
-.hp-b .hp-sub { left: 53.4cqw; top: 33.5cqw; }
+.hp-b .hp-title { left: 4.5cqw; top: 30.1cqw; max-width: 42cqw; font-size: 5.2cqw; color: #fff; z-index: 2; }
+.hp-b .hp-sub { left: 53.4cqw; top: 31cqw; }
 .hp-b .hp-del { left: 0; top: 0; }
 
 /* C：照片置中偏右、日期直排、黑字標題壓在下緣、副標在右下 */
-.hp-c { height: 49.8cqw; }
-.hp-c .hp-photo { left: 19.1cqw; top: 0; width: 65cqw; height: 37.7cqw; }
-.hp-c .hp-vdate { left: 11.6cqw; top: 24.4cqw; }
-.hp-c .hp-title { left: 19.1cqw; top: 34.8cqw; max-width: 76cqw; }
-.hp-c .hp-sub { right: 4.7cqw; top: 41.9cqw; }
+.hp-c { height: 47.3cqw; }
+.hp-c .hp-photo { left: 19.1cqw; top: 0; width: 65cqw; height: 35.2cqw; }
+.hp-c .hp-vdate { left: 11.6cqw; top: 23cqw; }
+.hp-c .hp-title { left: 19.1cqw; top: 32.3cqw; max-width: 76cqw; }
+.hp-c .hp-sub { right: 4.7cqw; top: 39.4cqw; }
 .hp-c .hp-del { left: 19.1cqw; top: 0; }
 
 /* D：寬扁的照片靠左貼邊、右上月份日期、白字標題在照片內左下、副標在下 */
@@ -4346,3 +4346,6 @@ textarea ~ .field-x {
 .hp-r3 .hp-title { left: 25.6cqw; top: 39cqw; max-width: 72cqw; }
 .hp-r3 .hp-sub { right: 5.2cqw; top: 46.5cqw; }
 .hp-r3 .hp-del { left: 25.6cqw; top: 0; }
+
+/* 4 個行程：盡量一頁放得下，底部留白縮小 */
+.home-trip-list.poster.n4 { padding-bottom: 2cqw; }
