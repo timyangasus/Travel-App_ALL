@@ -4257,7 +4257,7 @@ textarea ~ .field-x {
    尺寸依附件逐項量測（924px 寬 ＝ 100cqw）
 ═══════════════════════════════════════════════════════════ */
 .hp-p1, .hp-p2, .hp-p3, .hp-p4, .hp-p5 { margin-bottom: 0; }
-.hp-p1 .hp-vdate, .hp-p3 .hp-vdate, .hp-p4 .hp-vdate { font-size: 2.5cqw; letter-spacing: 0.05em; z-index: 2; }
+.hp-p1 .hp-vdate, .hp-p4 .hp-vdate { font-size: 2.5cqw; letter-spacing: 0.05em; z-index: 2; }
 .hp-p1 .hp-sub, .hp-p2 .hp-sub, .hp-p3 .hp-sub, .hp-p4 .hp-sub, .hp-p5 .hp-sub { font-size: 2.5cqw; }
 .hp-p2 .hp-mon, .hp-p5 .hp-mon { font-size: 5cqw; }
 .hp-p2 .hp-range, .hp-p5 .hp-range { font-size: 3.1cqw; margin-top: 0.8cqw; }
@@ -4279,13 +4279,15 @@ textarea ~ .field-x {
 .hp-p2 .hp-sub { left: 68.4cqw; top: 30.6cqw; }
 .hp-p2 .hp-del { left: 0; top: 0; }
 
-/* p3：照片置中偏右（寬 60%）、日期直排、黑字標題壓在下緣 */
+/* p3：照片靠右貼邊（寬 60%）、月份日期＋副標（兩行）在左側、黑字標題壓在下緣 */
 .hp-p3 { height: 42.6cqw; }
-.hp-p3 .hp-photo { left: 25.6cqw; top: 0; width: 59.8cqw; height: 32.4cqw; }
-.hp-p3 .hp-vdate { left: 17cqw; top: 27cqw; transform: translateY(-50%) rotate(180deg); }
-.hp-p3 .hp-title { left: 25.6cqw; top: 29.6cqw; max-width: 70cqw; }
-.hp-p3 .hp-sub { right: 5.2cqw; top: 37cqw; }
-.hp-p3 .hp-del { left: 25.6cqw; top: 0; }
+.hp-p3 .hp-photo { left: 40.2cqw; top: 0; width: 59.8cqw; height: 32.4cqw; }
+.hp-p3 .hp-date { left: 18.5cqw; top: 4.6cqw; text-align: left; }
+.hp-p3 .hp-mon { font-size: 5cqw; }
+.hp-p3 .hp-range { font-size: 3.1cqw; margin-top: 0.8cqw; }
+.hp-p3 .hp-title { left: 40.2cqw; top: 29.6cqw; max-width: 58cqw; }
+.hp-p3 .hp-sub { left: 18.5cqw; top: 14.6cqw; font-size: 2.5cqw; line-height: 1.3; white-space: normal; }
+.hp-p3 .hp-del { right: 0; top: 0; }
 
 /* p4：照片靠右（寬 77%）、日期直排貼齊照片下緣、白字標題在照片內左下、副標在照片下方右側 */
 .hp-p4 { height: 36.8cqw; }
