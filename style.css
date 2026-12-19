@@ -4220,7 +4220,7 @@ textarea ~ .field-x {
 .hp-b { height: 54.7cqw; }
 .hp-b .hp-photo { left: 0; top: 0; width: 48.2cqw; height: 47.7cqw; }
 .hp-b .hp-photo::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.42)); z-index: 1; pointer-events: none; }
-.hp-b .hp-date { right: 4.8cqw; top: 3cqw; }
+.hp-b .hp-date { right: calc(4.8cqw + 50px); top: calc(3cqw + 20px); }
 .hp-b .hp-title { left: 4.5cqw; top: 39.8cqw; max-width: 42cqw; font-size: 5.2cqw; color: #fff; z-index: 2; }
 .hp-b .hp-sub { left: 53.4cqw; top: 40.7cqw; }
 .hp-b .hp-del { left: 0; top: 0; }
