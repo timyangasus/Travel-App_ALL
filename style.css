@@ -4186,7 +4186,7 @@ textarea ~ .field-x {
    首頁版型「風格」（.home-trip-list.poster）
    尺寸全部用容器寬度 cqw（1cqw ＝ 畫面寬度的 1%），照附件比例排版
 ═══════════════════════════════════════════════════════════ */
-.home-trip-list.poster { container-type: inline-size; padding: 4cqw 0 8cqw; }
+.home-trip-list.poster { container-type: inline-size; padding: 1.5cqw 0 8cqw; }
 .hp-item { position: relative; margin-bottom: 7cqw; cursor: pointer; font-family: var(--mono); }
 .hp-photo { position: absolute; overflow: hidden; background: #E8E8E8; }
 .hp-photo .cover-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.8s ease; }
