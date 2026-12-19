@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.37';
+const APP_VERSION = '2026.12.20.38';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -909,8 +909,8 @@ function renderHomePoster(el, trips) {
   const p2 = n => String(n).padStart(2, '0');
   const n = trips.length;
   // 4 個行程：四種排法（a b c d）；5～8 個：五種排法（p1～p5）依序循環；1～3 個：左右兩種交替（qa／qb）
-  const cnt = n === 4 ? 'n4' : n <= 2 ? 'n2' : n === 3 ? 'n3' : 'n5';
-  el.classList.remove('n2', 'n3', 'n4', 'n5');
+  const cnt = n === 4 ? 'n4' : n === 1 ? 'n1' : n === 2 ? 'n2' : n === 3 ? 'n3' : 'n5';
+  el.classList.remove('n1', 'n2', 'n3', 'n4', 'n5');
   el.classList.add(cnt);
   el.innerHTML = trips.map((trip, i) => {
     const kind = n === 4 ? 'abcd'[i % 4] : n >= 5 ? 'p' + (i % 5 + 1) : n === 3 ? 'r' + (i + 1) : (i % 2 === 0 ? 'qa' : 'qb');

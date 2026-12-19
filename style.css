@@ -4398,3 +4398,9 @@ textarea ~ .field-x {
 .hotel2-nights { font-size: 17px; font-weight: 700; color: var(--t1); line-height: 1.1; }
 
 .hp-item { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* 只有 1 個行程：照片靠右貼邊、不縮小，並放大 5%（寬 85.5→89.8、高 72→75.6） */
+.home-trip-list.poster.n1 { --ph: 75.6cqw; }
+.home-trip-list.poster.n1 .hp-qa .hp-photo { left: 10.2cqw; width: 89.8cqw; }
+.home-trip-list.poster.n1 .hp-qa .hp-vdate { left: 2cqw; }
+.home-trip-list.poster.n1 .hp-qa .hp-title { left: 10.2cqw; }
