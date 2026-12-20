@@ -4404,3 +4404,58 @@ textarea ~ .field-x {
 .home-trip-list.poster.n1 .hp-qa .hp-photo { left: 12.8cqw; width: 87.2cqw; }
 .home-trip-list.poster.n1 .hp-qa .hp-vdate { left: 7.8cqw; top: calc(17cqw - 30px); }
 .home-trip-list.poster.n1 .hp-qa .hp-title { left: 12.8cqw; }
+
+/* ═══════════════════════════════════════════════════════════
+   首頁版型「格線」（.home-trip-list.grid）
+   尺寸全部用容器寬度 cqw（1cqw ＝ 畫面寬度的 1%），依附件草稿：框寬 89.6cqw
+═══════════════════════════════════════════════════════════ */
+.home-trip-list.grid { container-type: inline-size; padding: 1.5cqw 0 8cqw; --gr-red: #E50012; --gr-line: #1A1A1A; }
+.gr-frame, .gr-frame * { font-family: -apple-system, 'Helvetica Neue', Arial, 'PingFang TC', sans-serif !important; }
+.gr-frame { margin: 0 5.2cqw; border: 1px solid var(--gr-line); font-family: -apple-system, 'Helvetica Neue', Arial, 'PingFang TC', sans-serif; background: #fff; }
+.gr-frame .gr-hit { cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.gr-row { display: flex; align-items: stretch; border-top: 1px solid var(--gr-line); }
+.gr-cell { position: relative; min-width: 0; }
+.gr-cell + .gr-cell { border-left: 1px solid var(--gr-line); }
+
+/* 標題列：大年份＋行程數壓在第 1 個行程的照片左緣 */
+.gr-head { position: relative; height: 47.1cqw; }
+.gr-head .gr-head-photo { position: absolute; width: auto; left: 33.5%; right: 0; top: 0; bottom: 0; border-left: 1px solid var(--gr-line); }
+.gr-title { position: absolute; left: 2.6cqw; top: 7cqw; pointer-events: none; color: #000; font-weight: 800; font-size: 10.6cqw; line-height: 9.8cqw; letter-spacing: -0.04em; white-space: nowrap; }
+.gr-title span { display: block; }
+
+/* 照片：直接排在格子裡 */
+.gr-photo { position: relative; overflow: hidden; background: #E8E8E8; width: 100%; }
+.gr-photo .cover-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.8s ease; }
+.gr-photo .cover-slide.visible { opacity: 1; }
+.gr-photo .hp-del { top: 0; right: 0; }
+
+/* 文字：紅色店名與日期、黑色小字副標 */
+.gr-txt { padding: 2cqw 2cqw 2cqw 2.2cqw; min-width: 0; }
+.gr-txt.right { text-align: right; padding-right: 3.2cqw; }
+.gr-name, .gr-date { font-size: 4.7cqw; font-weight: 700; line-height: 1.2; color: var(--gr-red); letter-spacing: -0.02em; }
+.gr-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gr-sub { margin-top: 0.8cqw; font-size: 2.3cqw; font-weight: 700; line-height: 1.35; color: #111; }
+
+/* 第 2 列 */
+.gr-r2.k1 { min-height: 23.7cqw; }
+.gr-r2.k1 .gr-txt.t1 { padding-top: 3cqw; }
+.gr-r2.k2 { min-height: 54.3cqw; }
+.gr-r2.k2 .gr-photo { margin-top: 2.5cqw; height: 33.8cqw; }
+.gr-r2.k2 .gr-txt.t1 { padding-top: 5cqw; }
+.gr-r2.k3 { height: 36.1cqw; }
+.gr-r2.k3 .gr-photo { margin-top: 2.5cqw; height: 33.6cqw; }
+.gr-r2.k3 .gr-txt.t1 { padding-top: 5.5cqw; }
+
+/* 第 3 個行程起：T＝兩張一列、S＝一張一列 */
+.gr-t { min-height: 69.7cqw; }
+.gr-t .gr-photo { height: 41.4cqw; }
+.gr-t .gr-txt { padding-top: 2.2cqw; }
+.gr-s { min-height: 34.1cqw; }
+.gr-s .gr-photo { height: 29.8cqw; }
+.gr-s.wide { min-height: 45.4cqw; }
+.gr-s.wide .gr-photo { height: 37.6cqw; }
+.gr-s .gr-txt { padding-top: 3.5cqw; }
+
+/* 第 3 個行程出現時，第 2 個行程的第 2 張照片在這一列左上角多一條細長圖片，其他照片往下讓位 */
+.gr-strip { position: absolute; left: 0; top: 0; z-index: 1; width: 39.7%; height: 3cqw; background: #E8E8E8 center / cover no-repeat; }
+.gr-row.has-strip .gr-photo { margin-top: 3cqw; }

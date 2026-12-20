@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.45';
+const APP_VERSION = '2026.12.20.46';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -786,10 +786,17 @@ function renderHomeTripList() {
     return;
   }
 
-  el.classList.toggle('poster', getYearLayout(_homeYear) === 'poster');
-  if (getYearLayout(_homeYear) === 'poster') {
+  const layout = getYearLayout(_homeYear);
+  el.classList.toggle('poster', layout === 'poster');
+  el.classList.toggle('grid', layout === 'grid');
+  if (layout === 'poster') {
     el.classList.remove('compact');
     renderHomePoster(el, trips);
+    return;
+  }
+  if (layout === 'grid') {
+    el.classList.remove('compact');
+    renderHomeGrid(el, trips);
     return;
   }
   el.classList.toggle('compact', trips.length >= 6);
@@ -842,6 +849,7 @@ function updateHomeScrollLock() {
 const HOME_LAYOUTS = [
   { id: 'poster', name: '風格' },
   { id: 'list',   name: '清單' },
+  { id: 'grid',   name: '格線' },
 ];
 const HOME_POSTER_MAX = 8;   // 「風格」版型最多 8 個行程，超過自動用清單
 function visibleTripCount(year) {
@@ -851,7 +859,7 @@ function visibleTripCount(year) {
 function getYearLayout(year) {
   const id = (meta.homeLayouts || {})[year];
   const chosen = HOME_LAYOUTS.some(l => l.id === id) ? id : HOME_LAYOUTS[0].id;   // 沒選過就用第一個（風格）
-  if (chosen === 'poster' && visibleTripCount(year) > HOME_POSTER_MAX) return 'list';
+  if ((chosen === 'poster' || chosen === 'grid') && visibleTripCount(year) > HOME_POSTER_MAX) return 'list';
   return chosen;
 }
 function openHomeLayoutSheet() {
@@ -945,6 +953,93 @@ function renderHomePoster(el, trips) {
   updateHomeScrollLock();
 }
 
+/* 「格線」版型：標題＋第 1 個行程在最上面，第 2 個起照格線往下排
+   第 3 個行程出現時，第 2 個行程的第 2 張照片會多一條細長圖片接在它下面 */
+function renderHomeGrid(el, trips) {
+  const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  const p2 = n => String(n).padStart(2, '0');
+  const n = trips.length;
+  el.classList.remove('n1', 'n2', 'n3', 'n4', 'n5');
+  const view = trip => {
+    const { s, e } = tripStartEnd(trip);
+    let date = '';
+    if (s) {
+      const sameMonth = !e || (e.getMonth() === s.getMonth() && e.getFullYear() === s.getFullYear());
+      const endTxt = !e || (sameMonth && e.getDate() === s.getDate()) ? '' : (sameMonth ? p2(e.getDate()) : `${MON[e.getMonth()]} ${p2(e.getDate())}`);
+      date = `${MON[s.getMonth()]} ${p2(s.getDate())}` + (endTxt ? `-${endTxt}` : '');
+    }
+    const days = tripDayCount(trip);
+    const sub = [trip.sub, days > 0 ? `${days} ${days === 1 ? 'day' : 'days'}` : ''].filter(Boolean).join(' · ');
+    return { id: trip.id, name: trip.name || '未命名行程', date, sub, covers: tripCovers(trip).map(resolvePhoto).filter(Boolean) };
+  };
+  const V = trips.map(view);
+  const photo = (v, cls = '') => `
+    <div class="gr-photo gr-hit ${cls}" data-id="${v.id}" onclick="hpTap('${v.id}')">
+      ${v.covers.map((u, k) => `<div class="cover-slide${k === 0 ? ' visible' : ''}" style="background-image:url('${esc(u)}')"></div>`).join('')}
+      ${_tripDeleteMode ? `<button class="hp-del" onclick="event.stopPropagation();confirmDeleteTrip('${v.id}')">×</button>` : ''}
+    </div>`;
+  const text = (v, cls = '') => `
+    <div class="gr-txt gr-hit ${cls}" data-id="${v.id}" onclick="hpTap('${v.id}')">
+      <div class="gr-name">${esc(v.name)}</div>
+      <div class="gr-date">${esc(v.date)}</div>
+      <div class="gr-sub">${esc(v.sub)}</div>
+    </div>`;
+
+  // 第 1 列：標題 ＋ 第 1 個行程的照片
+  let html = `
+    <div class="gr-head">
+      ${photo(V[0], 'gr-head-photo')}
+      <div class="gr-title"><span>${_homeYear}</span><span>${n}</span><span>${n === 1 ? 'TRIP' : 'TRIPS'}</span></div>
+    </div>`;
+
+  // 第 2 列：第 1 個行程的文字（靠右）＋ 第 2 個行程
+  if (n === 1) {
+    html += `<div class="gr-row gr-r2 k1"><div class="gr-cell" style="width:100%">${text(V[0], 'right t1')}</div></div>`;
+  } else if (n === 2) {
+    html += `<div class="gr-row gr-r2 k2">
+      <div class="gr-cell" style="width:56.6%">${photo(V[1])}${text(V[1])}</div>
+      <div class="gr-cell" style="width:43.4%">${text(V[0], 'right t1')}</div>
+    </div>`;
+  } else {
+    html += `<div class="gr-row gr-r2 k3">
+      <div class="gr-cell" style="width:32%">${photo(V[1])}</div>
+      <div class="gr-cell" style="width:33%">${text(V[1])}</div>
+      <div class="gr-cell" style="width:35%">${text(V[0], 'right t1')}</div>
+    </div>`;
+  }
+
+  // 第 3 個行程起：兩張一列（T）與一張一列（S）交替；最後只剩一個時用 S
+  const rest = V.slice(2);
+  let i = 0, rowNo = 0;
+  while (i < rest.length) {
+    const strip = rowNo === 0 && n >= 3;   // 第 3 個行程出現時，才有第 2 個行程的細長圖片
+    const cover2 = V[1].covers[1] || V[1].covers[0] || '';
+    const stripHtml = strip ? `<div class="gr-strip gr-hit" data-id="${V[1].id}" onclick="hpTap('${V[1].id}')" style="${cover2 ? `background-image:url('${esc(cover2)}')` : ''}"></div>` : '';
+    const two = rowNo % 2 === 0 && rest.length - i >= 2;
+    if (two) {
+      html += `<div class="gr-row gr-t${strip ? ' has-strip' : ''}">
+        <div class="gr-cell" style="width:56.5%">${stripHtml}${photo(rest[i])}${text(rest[i])}</div>
+        <div class="gr-cell" style="width:43.5%">${photo(rest[i + 1])}${text(rest[i + 1])}</div>
+      </div>`;
+      i += 2;
+    } else {
+      const wide = n === 3;   // 只有 3 個行程時，第 3 個的照片拉寬
+      html += `<div class="gr-row gr-s${wide ? ' wide' : ''}${strip ? ' has-strip' : ''}">
+        <div class="gr-cell" style="width:${wide ? 67.1 : 56.2}%">${stripHtml}${photo(rest[i])}</div>
+        <div class="gr-cell" style="width:${wide ? 32.9 : 43.8}%">${text(rest[i])}</div>
+      </div>`;
+      i += 1;
+    }
+    rowNo++;
+  }
+
+  el.innerHTML = `<div class="gr-frame">${html}</div>`;
+  startHomeCoverSlideshow();
+  initHomeYearSwipe();
+  initHomePosterLongPress(el);
+  updateHomeScrollLock();
+}
+
 /* 「風格」版型：點一下進入行程，長按照片換封面 */
 const _hpLP = { timer: null, fired: false, x: 0, y: 0 };
 function hpTap(id) {
@@ -959,7 +1054,7 @@ function initHomePosterLongPress(el) {
     _hpLP.fired = false;
     cancel();
     if (_tripDeleteMode) return;
-    const item = e.target.closest('.hp-item');
+    const item = e.target.closest('.hp-item, .gr-hit');
     if (!item || e.target.closest('.hp-del')) return;
     _hpLP.x = e.clientX; _hpLP.y = e.clientY;
     _hpLP.timer = setTimeout(() => {
@@ -1140,7 +1235,7 @@ let _homeCoverTimers = [];
 function stopHomeCoverSlideshow() { _homeCoverTimers.forEach(clearTimeout); _homeCoverTimers = []; }
 function startHomeCoverSlideshow() {
   stopHomeCoverSlideshow();
-  document.querySelectorAll('.home-trip-cover, .hp-photo').forEach(c => {
+  document.querySelectorAll('.home-trip-cover, .hp-photo, .gr-photo').forEach(c => {
     const slides = [...c.querySelectorAll('.cover-slide')];
     if (slides.length < 2) return;
     let idx = Math.floor(Math.random() * slides.length);
