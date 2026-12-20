@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.55';
+const APP_VERSION = '2026.12.20.56';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -877,6 +877,11 @@ const THEME_COLORS = [
   { id: 'orange', name: '橘色', hex: '#F08A24' },
   { id: 'purple', name: '紫色', hex: '#8A5CE0' },
   { id: 'black',  name: '黑色', hex: '#1A1A1A' },
+  { id: 'gold',    name: '金色',   hex: '#E0AE0C' },
+  { id: 'neon',    name: '螢光綠', hex: '#30E04A' },
+  { id: 'aqua',    name: '水藍色', hex: '#29B6E8' },
+  { id: 'mustard', name: '芥末黃', hex: '#B5A119' },
+  { id: 'bsod',    name: '當機藍', hex: '#0000AA' },
 ];
 function getYearColor(year) {
   const id = (meta.homeColors || {})[year];
@@ -894,11 +899,11 @@ function applyYearTheme(year) {
 function openHomeColorSheet() {
   const cur = getYearColor(_homeYear).id;
   document.getElementById('home-color-title').textContent = `${_homeYear} 年的色彩（首頁與這一年的所有行程）`;
-  document.getElementById('home-color-list').innerHTML = THEME_COLORS.map(c => `
-    <button class="action-sheet-btn" onclick="setYearColor('${c.id}')" style="justify-content:space-between">
-      <span style="display:flex;align-items:center;gap:12px"><span class="theme-swatch" style="background:${c.hex}"></span>${esc(c.name)}</span>
-      ${c.id === cur ? '<svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px" style="fill:var(--brand)"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>' : ''}
-    </button>`).join('');
+  document.getElementById('home-color-list').innerHTML = '<div class="theme-grid">' + THEME_COLORS.map(c => `
+    <button class="theme-cell${c.id === cur ? ' sel' : ''}" onclick="setYearColor('${c.id}')">
+      <span class="theme-block" style="background:${c.hex}">${c.id === cur ? '<svg xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>' : ''}</span>
+      <span class="theme-name">${esc(c.name)}</span>
+    </button>`).join('') + '</div>';
   document.getElementById('modal-home-color').classList.add('open');
 }
 function setYearColor(id) {
