@@ -4411,7 +4411,7 @@ textarea ~ .field-x {
 ═══════════════════════════════════════════════════════════ */
 .home-trip-list.grid { container-type: inline-size; padding: 1.5cqw 0 8cqw; --gr-red: #E50012; --gr-line: #1A1A1A; }
 .gr-frame, .gr-frame * { font-family: -apple-system, 'Helvetica Neue', Arial, 'PingFang TC', sans-serif !important; }
-.gr-frame { margin: 0 5.2cqw; border: 1px solid var(--gr-line); font-family: -apple-system, 'Helvetica Neue', Arial, 'PingFang TC', sans-serif; background: #fff; }
+.gr-frame { margin: 0 2.6cqw; border: 1px solid var(--gr-line); font-family: -apple-system, 'Helvetica Neue', Arial, 'PingFang TC', sans-serif; background: #fff; }
 .gr-frame .gr-hit { cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .gr-row { display: grid; border-top: 1px solid var(--gr-line); }
 .gr-cell { position: relative; min-width: 0; box-sizing: border-box; overflow: hidden; }
@@ -4419,7 +4419,8 @@ textarea ~ .field-x {
 
 /* 標題列：大年份＋行程數壓在第 1 個行程的照片左緣 */
 .gr-head { position: relative; height: 47.1cqw; display: grid; grid-template-columns: minmax(0, 33.5fr) minmax(0, 66.5fr); }
-.gr-head .gr-head-photo { grid-column: 2; grid-row: 1; width: auto; height: auto; border-left: 1px solid var(--gr-line); }
+.gr-head .gr-head-photo { position: absolute; left: 32%; right: 0; top: 0; bottom: 0; width: auto; height: auto; }   /* 照片往左多伸出去，左緣對齊下面第 2 個行程照片的右緣（32%） */
+.gr-head::after { content: ''; position: absolute; left: 33.5%; top: 0; bottom: 0; border-left: 1px solid var(--gr-line); z-index: 2; pointer-events: none; }   /* 框線維持在原本的 33.5% */
 .gr-title { position: absolute; left: 2.6cqw; top: 8cqw; pointer-events: none; color: #000; font-weight: 800; font-size: 9.4cqw; line-height: 9cqw; letter-spacing: -0.04em; white-space: nowrap; }
 .gr-title span { display: block; }
 
@@ -4437,8 +4438,8 @@ textarea ~ .field-x {
 .gr-sub { margin-top: 0.6cqw; font-size: 2.3cqw; font-weight: 700; line-height: 1.35; color: #111; }
 
 /* 第 2 列 */
-.gr-r2.k1 { min-height: 23.7cqw; }
-.gr-r2.k1 .gr-txt.t1 { padding-top: 3cqw; }
+.gr-r2.k1 { min-height: 0; }
+.gr-r2.k1 .gr-txt.t1 { padding-top: 3cqw; padding-bottom: 1.8cqw; }   /* 只有 1 個行程：下方留白縮小 */
 .gr-r2.k2 { min-height: 54.3cqw; }
 .gr-r2.k2 .gr-photo { margin-top: 2.5cqw; height: 33.8cqw; }
 .gr-r2.k2 .gr-txt.t1 { padding-top: 5cqw; }
@@ -4462,3 +4463,15 @@ textarea ~ .field-x {
 
 /* 第 3、4 個行程並排時，第 4 個的照片上方留白比第 3 個少（第 3 個要讓位給細長圖片），底部對齊 */
 .gr-t.has-strip .gr-cell + .gr-cell .gr-photo { margin-top: 1.1cqw; height: 43.3cqw; }
+/* 兩張一列時，右邊那張照片離框線留一點空白（約 6px） */
+.gr-t .gr-cell + .gr-cell .gr-photo { margin-right: 1.5cqw; }
+/* 一張一列（第 5 個行程等）：照片往右多伸出去一點蓋過中間的線，線的位置不動 */
+.gr-s:not(.wide) .gr-cell:first-child { overflow: visible; }
+.gr-s:not(.wide) .gr-cell:first-child .gr-photo { margin-right: -1.5cqw; }
+
+/* 只有 1 個行程：標題那張照片等比放大 1.2 倍（60.9×47.1 → 73.1×56.5cqw），往左超出線也沒關係 */
+.gr-one .gr-head { height: 56.5cqw; }
+.gr-one .gr-head .gr-head-photo { left: auto; width: 73.1cqw; bottom: -2cqw; }   /* 下方也多超出標題列的線約 8px */
+/* 框線一律畫在照片上面（照片超出去的部分在線的下方） */
+.gr-row { position: relative; z-index: 1; }
+.gr-head .gr-head-photo { z-index: 0; }
