@@ -4506,3 +4506,7 @@ textarea ~ .field-x {
 
 /* 標題下方一行中灰色小字：今年旅遊總天數 */
 .gr-title-sub { margin-top: 1.6cqw; font-size: 2.8cqw; font-weight: 500; line-height: 1.2; letter-spacing: 0; color: #8E8E93; }
+
+/* 首頁「更多」選單：icon 用系統色（跟著「色彩」變） */
+#modal-home-more .action-sheet-btn svg, #modal-home-more .action-sheet-btn svg path { fill: var(--brand); }
+#modal-home-more .action-sheet-btn-cancel { color: inherit; }
