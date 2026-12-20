@@ -4425,6 +4425,7 @@ textarea ~ .field-x {
 .gr-head::after { content: ''; position: absolute; left: 33.5%; top: 0; bottom: 0; border-left: 1px solid var(--gr-line); z-index: 2; pointer-events: none; }   /* 框線維持在原本的 33.5% */
 .gr-title { position: absolute; left: 2.6cqw; top: 8cqw; pointer-events: none; color: #000; font-weight: 800; font-size: 9.4cqw; line-height: 9cqw; letter-spacing: -0.04em; white-space: nowrap; }
 .gr-title span { display: block; }
+.gr-title span:first-child { color: var(--brand); }   /* 年份用系統色（跟著「色彩」變） */
 
 /* 照片：直接排在格子裡 */
 .gr-photo { position: relative; display: block; overflow: hidden; background: #E8E8E8; }
@@ -4436,7 +4437,7 @@ textarea ~ .field-x {
 .gr-txt { padding: 2cqw 2cqw 2cqw 2.2cqw; min-width: 0; }
 .gr-txt.right { text-align: right; padding-right: 3.2cqw; }
 .gr-name, .gr-date { font-size: 4.7cqw; font-weight: 700; line-height: 1.2; color: var(--gr-red); letter-spacing: -0.02em; white-space: nowrap; }
-.gr-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gr-name { white-space: normal; overflow-wrap: anywhere; }   /* 名稱太長直接換到下一行，不用 … */
 .gr-sub { margin-top: 0.6cqw; font-size: 2.3cqw; font-weight: 700; line-height: 1.35; color: #111; }
 
 /* 第 2 列 */
@@ -4445,8 +4446,9 @@ textarea ~ .field-x {
 .gr-r2.k2 { min-height: 54.3cqw; }
 .gr-r2.k2 .gr-photo { margin-top: 2.5cqw; height: 33.8cqw; }
 .gr-r2.k2 .gr-txt.t1 { padding-top: 5cqw; }
-.gr-r2.k3 { height: 36.1cqw; }
-.gr-r2.k3 .gr-photo { margin-top: 2.5cqw; height: 33.6cqw; }
+.gr-r2.k3 { min-height: 36.1cqw; }   /* 名稱換行變長時，這一列跟著長高 */
+.gr-r2.k3 .gr-cell:first-child { display: flex; flex-direction: column; }
+.gr-r2.k3 .gr-photo { margin-top: 2.5cqw; flex: 1; min-height: 33.6cqw; }
 .gr-r2.k3 .gr-txt.t1 { padding-top: 5.5cqw; }
 
 /* 第 3 個行程起：T＝兩張一列、S＝一張一列 */
