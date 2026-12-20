@@ -4413,18 +4413,18 @@ textarea ~ .field-x {
 .gr-frame, .gr-frame * { font-family: -apple-system, 'Helvetica Neue', Arial, 'PingFang TC', sans-serif !important; }
 .gr-frame { margin: 0 5.2cqw; border: 1px solid var(--gr-line); font-family: -apple-system, 'Helvetica Neue', Arial, 'PingFang TC', sans-serif; background: #fff; }
 .gr-frame .gr-hit { cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.gr-row { display: flex; align-items: stretch; border-top: 1px solid var(--gr-line); }
-.gr-cell { position: relative; min-width: 0; box-sizing: border-box; flex: none; }
+.gr-row { display: grid; border-top: 1px solid var(--gr-line); }
+.gr-cell { position: relative; min-width: 0; box-sizing: border-box; overflow: hidden; }
 .gr-cell + .gr-cell { border-left: 1px solid var(--gr-line); }
 
 /* 標題列：大年份＋行程數壓在第 1 個行程的照片左緣 */
-.gr-head { position: relative; height: 47.1cqw; }
-.gr-head .gr-head-photo { position: absolute; width: auto; left: 33.5%; right: 0; top: 0; bottom: 0; border-left: 1px solid var(--gr-line); }
+.gr-head { position: relative; height: 47.1cqw; display: grid; grid-template-columns: minmax(0, 33.5fr) minmax(0, 66.5fr); }
+.gr-head .gr-head-photo { grid-column: 2; grid-row: 1; width: auto; height: auto; border-left: 1px solid var(--gr-line); }
 .gr-title { position: absolute; left: 2.6cqw; top: 8cqw; pointer-events: none; color: #000; font-weight: 800; font-size: 9.4cqw; line-height: 9cqw; letter-spacing: -0.04em; white-space: nowrap; }
 .gr-title span { display: block; }
 
 /* 照片：直接排在格子裡 */
-.gr-photo { position: relative; overflow: hidden; background: #E8E8E8; width: 100%; }
+.gr-photo { position: relative; display: block; overflow: hidden; background: #E8E8E8; }
 .gr-photo .cover-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.8s ease; }
 .gr-photo .cover-slide.visible { opacity: 1; }
 .gr-photo .hp-del { top: 0; right: 0; }

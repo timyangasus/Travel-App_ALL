@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.47';
+const APP_VERSION = '2026.12.20.48';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -995,17 +995,17 @@ function renderHomeGrid(el, trips) {
 
   // 第 2 列：第 1 個行程的文字（靠右）＋ 第 2 個行程
   if (n === 1) {
-    html += `<div class="gr-row gr-r2 k1"><div class="gr-cell" style="width:100%">${text(V[0], 'right t1')}</div></div>`;
+    html += `<div class="gr-row gr-r2 k1" style="grid-template-columns:minmax(0,1fr)"><div class="gr-cell">${text(V[0], 'right t1')}</div></div>`;
   } else if (n === 2) {
-    html += `<div class="gr-row gr-r2 k2">
-      <div class="gr-cell" style="width:56.6%">${photo(V[1])}${text(V[1])}</div>
-      <div class="gr-cell" style="width:43.4%">${text(V[0], 'right t1')}</div>
+    html += `<div class="gr-row gr-r2 k2" style="grid-template-columns:minmax(0,56.6fr) minmax(0,43.4fr)">
+      <div class="gr-cell">${photo(V[1])}${text(V[1])}</div>
+      <div class="gr-cell">${text(V[0], 'right t1')}</div>
     </div>`;
   } else {
-    html += `<div class="gr-row gr-r2 k3">
-      <div class="gr-cell" style="width:32%">${photo(V[1])}</div>
-      <div class="gr-cell" style="width:33%">${text(V[1])}</div>
-      <div class="gr-cell" style="width:35%">${text(V[0], 'right t1')}</div>
+    html += `<div class="gr-row gr-r2 k3" style="grid-template-columns:minmax(0,32fr) minmax(0,33fr) minmax(0,35fr)">
+      <div class="gr-cell">${photo(V[1])}</div>
+      <div class="gr-cell">${text(V[1])}</div>
+      <div class="gr-cell">${text(V[0], 'right t1')}</div>
     </div>`;
   }
 
@@ -1018,16 +1018,16 @@ function renderHomeGrid(el, trips) {
     const stripHtml = strip ? `<div class="gr-strip gr-hit" data-id="${V[1].id}" onclick="hpTap('${V[1].id}')" style="${cover2 ? `background-image:url('${esc(cover2)}')` : ''}"></div>` : '';
     const two = rowNo % 2 === 0 && rest.length - i >= 2;
     if (two) {
-      html += `<div class="gr-row gr-t${strip ? ' has-strip' : ''}">
-        <div class="gr-cell" style="width:56.5%">${stripHtml}${photo(rest[i])}${text(rest[i])}</div>
-        <div class="gr-cell" style="width:43.5%">${photo(rest[i + 1])}${text(rest[i + 1])}</div>
+      html += `<div class="gr-row gr-t${strip ? ' has-strip' : ''}" style="grid-template-columns:minmax(0,56.5fr) minmax(0,43.5fr)">
+        <div class="gr-cell">${stripHtml}${photo(rest[i])}${text(rest[i])}</div>
+        <div class="gr-cell">${photo(rest[i + 1])}${text(rest[i + 1])}</div>
       </div>`;
       i += 2;
     } else {
       const wide = n === 3;   // 只有 3 個行程時，第 3 個的照片拉寬
-      html += `<div class="gr-row gr-s${wide ? ' wide' : ''}${strip ? ' has-strip' : ''}">
-        <div class="gr-cell" style="width:${wide ? 67.1 : 56.2}%">${stripHtml}${photo(rest[i])}</div>
-        <div class="gr-cell" style="width:${wide ? 32.9 : 43.8}%">${text(rest[i])}</div>
+      html += `<div class="gr-row gr-s${wide ? ' wide' : ''}${strip ? ' has-strip' : ''}" style="grid-template-columns:${wide ? 'minmax(0,67.1fr) minmax(0,32.9fr)' : 'minmax(0,56.2fr) minmax(0,43.8fr)'}">
+        <div class="gr-cell">${stripHtml}${photo(rest[i])}</div>
+        <div class="gr-cell">${text(rest[i])}</div>
       </div>`;
       i += 1;
     }
