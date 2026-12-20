@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.51';
+const APP_VERSION = '2026.12.20.52';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -1065,7 +1065,32 @@ function renderHomeGrid(el, trips) {
     const cover2 = V[1].covers[1] || V[1].covers[0] || '';
     const stripHtml = strip ? `<div class="gr-strip gr-hit" data-id="${V[1].id}" onclick="hpTap('${V[1].id}')" style="${cover2 ? `background-image:url('${esc(cover2)}')` : ''}"></div>` : '';
     const two = rowNo % 2 === 0 && rest.length - i >= 2;
-    if (two) {
+    if (rowNo === 2) {
+      // 第 6 個行程：文字在左、照片在右（照片右邊留一點空白）
+      html += `<div class="gr-row gr-sm" style="grid-template-columns:minmax(0,40.9fr) minmax(0,59.1fr)">
+        <div class="gr-cell">${text(rest[i])}</div>
+        <div class="gr-cell">${photo(rest[i])}</div>
+      </div>`;
+      i += 1;
+    } else if (rowNo >= 3 && rest.length - i === 1) {
+      // 第 7 個行程（共 7 個）：照片在左、往上超出線；文字在右上
+      html += `<div class="gr-row gr-u" style="grid-template-columns:minmax(0,41.1fr) minmax(0,58.9fr)">
+        <div class="gr-cell">${photo(rest[i])}</div>
+        <div class="gr-cell">${text(rest[i])}</div>
+      </div>`;
+      i += 1;
+    } else if (rowNo >= 3) {
+      // 第 7、8 個行程（共 8 個）：左邊照片＋文字；右邊先一條細長圖片（照片最上段）再大照片＋文字
+      const cv = rest[i + 1].covers[1] || rest[i + 1].covers[0] || '';
+      html += `<div class="gr-row gr-v" style="grid-template-columns:minmax(0,41fr) minmax(0,59fr)">
+        <div class="gr-cell">${photo(rest[i])}${text(rest[i])}</div>
+        <div class="gr-cell">
+          <div class="gr-vstrip gr-hit" data-id="${rest[i + 1].id}" onclick="hpTap('${rest[i + 1].id}')" style="${cv ? `background-image:url('${esc(cv)}')` : ''}"></div>
+          ${photo(rest[i + 1])}${text(rest[i + 1])}
+        </div>
+      </div>`;
+      i += 2;
+    } else if (two) {
       html += `<div class="gr-row gr-t${strip ? ' has-strip' : ''}" style="grid-template-columns:minmax(0,56.5fr) minmax(0,43.5fr)">
         <div class="gr-cell">${stripHtml}${photo(rest[i])}${text(rest[i])}</div>
         <div class="gr-cell">${photo(rest[i + 1])}${text(rest[i + 1])}</div>
