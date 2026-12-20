@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.46';
+const APP_VERSION = '2026.12.20.47';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -969,8 +969,8 @@ function renderHomeGrid(el, trips) {
       date = `${MON[s.getMonth()]} ${p2(s.getDate())}` + (endTxt ? `-${endTxt}` : '');
     }
     const days = tripDayCount(trip);
-    const sub = [trip.sub, days > 0 ? `${days} ${days === 1 ? 'day' : 'days'}` : ''].filter(Boolean).join(' · ');
-    return { id: trip.id, name: trip.name || '未命名行程', date, sub, covers: tripCovers(trip).map(resolvePhoto).filter(Boolean) };
+    const dayTxt = days > 0 ? `${days} ${days === 1 ? 'day' : 'days'}` : '';
+    return { id: trip.id, name: trip.name || '未命名行程', date, sub: trip.sub || '', dayTxt, covers: tripCovers(trip).map(resolvePhoto).filter(Boolean) };
   };
   const V = trips.map(view);
   const photo = (v, cls = '') => `
@@ -981,8 +981,9 @@ function renderHomeGrid(el, trips) {
   const text = (v, cls = '') => `
     <div class="gr-txt gr-hit ${cls}" data-id="${v.id}" onclick="hpTap('${v.id}')">
       <div class="gr-name">${esc(v.name)}</div>
-      <div class="gr-date">${esc(v.date)}</div>
-      <div class="gr-sub">${esc(v.sub)}</div>
+      <div class="gr-date">${esc(v.date).replace(/-(?=[A-Z]{3} )/, '-<br>')}</div>
+      ${v.sub ? `<div class="gr-sub">${esc(v.sub)}</div>` : ''}
+      ${v.dayTxt ? `<div class="gr-sub">${esc(v.dayTxt)}</div>` : ''}
     </div>`;
 
   // 第 1 列：標題 ＋ 第 1 個行程的照片
