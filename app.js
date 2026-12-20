@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.61';
+const APP_VERSION = '2026.12.20.62';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -879,9 +879,9 @@ const THEME_COLORS = [   // 排列順序＝色彩選擇畫面的順序（一列 
   { id: 'indigo',  name: '靛藍',   hex: '#6366F1', deep: '#6063F1' },
   { id: 'teal',    name: '青綠',   hex: '#19C6B4', deep: '#118377' },
   { id: 'green',   name: '綠色',   hex: '#2FC46E', deep: '#20864B' },
-  { id: 'neon',    name: '螢光綠', hex: '#30E04A', deep: '#148725' },
+  { id: 'neon',    name: '螢光綠', hex: '#30E04A', deep: '#008A00' },   // 進行程後是鮮綠（正綠）
   { id: 'mustard', name: '芥末黃', hex: '#A0B20C', deep: '#6F7C08' },
-  { id: 'gold',    name: '金色',   hex: '#E0AE0C', deep: '#927108' },
+  { id: 'gold',    name: '金色',   hex: '#E0AE0C', deep: '#E0AE0C' },   // 依使用者要求：行程裡也用最早期的金色（對比不到 AA）
   { id: 'orange',  name: '橘色',   hex: '#FF6A00', deep: '#C65200' },   // 跟鮮紅、鮮藍同一個飽和度的鮮橘
   { id: 'red',     name: '紅色',   hex: '#F4533C', deep: '#D63B22' },
   { id: 'vivid',   name: '鮮紅',   hex: '#F00018', deep: '#ED0018' },
