@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.56';
+const APP_VERSION = '2026.12.20.57';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -870,18 +870,27 @@ function getYearLayout(year) {
    選色後該年份的首頁與裡面所有行程的主色（icon、時間軸、按鈕…）都會跟著變；沒選過就是預設藍
    新增顏色：在 THEME_COLORS 加一筆即可
 ═══════════════════════════════════════ */
-const THEME_COLORS = [
-  { id: 'blue',   name: '藍色', hex: '#4A6FDC' },
-  { id: 'red',    name: '紅色', hex: '#E5322D' },
-  { id: 'green',  name: '綠色', hex: '#2F9E6B' },
-  { id: 'orange', name: '橘色', hex: '#F08A24' },
-  { id: 'purple', name: '紫色', hex: '#8A5CE0' },
-  { id: 'black',  name: '黑色', hex: '#1A1A1A' },
-  { id: 'gold',    name: '金色',   hex: '#E0AE0C' },
-  { id: 'neon',    name: '螢光綠', hex: '#30E04A' },
-  { id: 'aqua',    name: '水藍色', hex: '#29B6E8' },
-  { id: 'mustard', name: '芥末黃', hex: '#B5A119' },
+const THEME_COLORS = [   // 排列順序＝色彩選擇畫面的順序（一列 4 個）；id 存在資料裡，不要改
+  { id: 'blue',    name: '藍色',   hex: '#4A6FDC' },
   { id: 'bsod',    name: '當機藍', hex: '#0000AA' },
+  { id: 'navy',    name: '海軍藍', hex: '#1F3A6E' },
+  { id: 'aqua',    name: '水藍色', hex: '#29B6E8' },
+  { id: 'teal',    name: '青綠',   hex: '#14919B' },
+  { id: 'mint',    name: '薄荷',   hex: '#35C9A2' },
+  { id: 'green',   name: '綠色',   hex: '#2F9E6B' },
+  { id: 'neon',    name: '螢光綠', hex: '#30E04A' },
+  { id: 'mustard', name: '芥末黃', hex: '#B5A119' },
+  { id: 'gold',    name: '金色',   hex: '#E0AE0C' },
+  { id: 'orange',  name: '橘色',   hex: '#F08A24' },
+  { id: 'brown',   name: '咖啡',   hex: '#8B5E3C' },
+  { id: 'coral',   name: '珊瑚',   hex: '#FF6B57' },
+  { id: 'red',     name: '紅色',   hex: '#E5322D' },
+  { id: 'burgundy',name: '酒紅',   hex: '#9B2335' },
+  { id: 'pink',    name: '粉紅',   hex: '#F06EA9' },
+  { id: 'purple',  name: '紫色',   hex: '#8A5CE0' },
+  { id: 'lavender',name: '淡紫',   hex: '#A58BF2' },
+  { id: 'slate',   name: '灰藍',   hex: '#5B7083' },
+  { id: 'black',   name: '黑色',   hex: '#1A1A1A' },
 ];
 function getYearColor(year) {
   const id = (meta.homeColors || {})[year];
@@ -900,9 +909,8 @@ function openHomeColorSheet() {
   const cur = getYearColor(_homeYear).id;
   document.getElementById('home-color-title').textContent = `${_homeYear} 年的色彩（首頁與這一年的所有行程）`;
   document.getElementById('home-color-list').innerHTML = '<div class="theme-grid">' + THEME_COLORS.map(c => `
-    <button class="theme-cell${c.id === cur ? ' sel' : ''}" onclick="setYearColor('${c.id}')">
+    <button class="theme-cell${c.id === cur ? ' sel' : ''}" onclick="setYearColor('${c.id}')" aria-label="${esc(c.name)}">
       <span class="theme-block" style="background:${c.hex}">${c.id === cur ? '<svg xmlns="http://www.w3.org/2000/svg" height="26px" viewBox="0 -960 960 960" width="26px"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>' : ''}</span>
-      <span class="theme-name">${esc(c.name)}</span>
     </button>`).join('') + '</div>';
   document.getElementById('modal-home-color').classList.add('open');
 }
