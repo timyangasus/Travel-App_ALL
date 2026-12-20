@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.49';
+const APP_VERSION = '2026.12.20.50';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -409,6 +409,7 @@ function _migrateShoppingToNote() {
 function loadTrip(id) {
   currentTripId = id;
   currentDay    = 0;
+  { const _t = (meta.trips || []).find(x => x.id === id); if (_t) applyYearTheme(tripYear(_t)); }   // 行程內頁套用該行程年份的色彩
   try {
     const s = localStorage.getItem(TRIP_PREFIX + id);
     if (s) {
@@ -629,7 +630,7 @@ function openTripFilterSheet() {
     const dateStr = tripDateDisplay(trip) || '';
     return `<div class="fsheet-row" style="cursor:pointer;align-items:center" onclick="toggleTripFilter('${trip.id}')">
       <div style="flex:1;min-width:0">
-        <div style="font-size:15px;color:#4A6FDC;font-family:var(--mono);font-weight:700">${esc(dateStr)}</div>
+        <div style="font-size:15px;color:var(--brand);font-family:var(--mono);font-weight:700">${esc(dateStr)}</div>
         <div style="font-size:19px;font-weight:700;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(trip.name||'未命名')}</div>
       </div>
       <span id="tf-cb-${trip.id}" class="info-mod-cb${visible ? ' checked' : ''}">
@@ -724,6 +725,8 @@ function renderHome() {
     _homeYear = years.find(y => y >= now) || years[years.length - 1] || now;
   }
 
+  applyYearTheme(_homeYear);   // 首頁依目前年份套用色彩
+
   // Render year tabs
   const yearTabsEl = document.getElementById('home-year-tabs');
   if (yearTabsEl) {
@@ -746,7 +749,7 @@ function updateHomeSortBtn() {
   const btn = document.getElementById('home-sort-btn');
   if (!btn) return;
   // 上下雙箭頭圖示（Material「mobiledata_arrows」）
-  btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 0 24 24" width="28px" fill="#4A6FDC"><path d="M8,9.98h2v7.17l1.55-1.55L13,17L9,21L5,17l1.45-1.4L8,17.15V9.98Zm8,4H14V6.8L12.4,8.4L11,7l4-4l4,4L17.6,8.4L16,6.8v7.17Z"/></svg>';
+  btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 0 24 24" width="28px" style="fill:var(--brand)"><path d="M8,9.98h2v7.17l1.55-1.55L13,17L9,21L5,17l1.45-1.4L8,17.15V9.98Zm8,4H14V6.8L12.4,8.4L11,7l4-4l4,4L17.6,8.4L16,6.8v7.17Z"/></svg>';
   btn.title = _homeSortDir() < 0 ? '新到舊' : '舊到新';
 }
 function toggleHomeSort() {
@@ -862,6 +865,51 @@ function getYearLayout(year) {
   if ((chosen === 'poster' || chosen === 'grid') && visibleTripCount(year) > HOME_POSTER_MAX) return 'list';
   return chosen;
 }
+/* ═══════════════════════════════════════
+   首頁色彩（每個年份各自選擇）
+   選色後該年份的首頁與裡面所有行程的主色（icon、時間軸、按鈕…）都會跟著變；沒選過就是預設藍
+   新增顏色：在 THEME_COLORS 加一筆即可
+═══════════════════════════════════════ */
+const THEME_COLORS = [
+  { id: 'blue',   name: '藍色', hex: '#4A6FDC' },
+  { id: 'red',    name: '紅色', hex: '#E5322D' },
+  { id: 'green',  name: '綠色', hex: '#2F9E6B' },
+  { id: 'orange', name: '橘色', hex: '#F08A24' },
+  { id: 'purple', name: '紫色', hex: '#8A5CE0' },
+  { id: 'black',  name: '黑色', hex: '#1A1A1A' },
+];
+function getYearColor(year) {
+  const id = (meta.homeColors || {})[year];
+  return THEME_COLORS.find(c => c.id === id) || THEME_COLORS[0];
+}
+function applyYearTheme(year) {
+  const c = getYearColor(year);
+  const n = parseInt(c.hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const dk = v => Math.round(v * 0.82);
+  const st = document.documentElement.style;
+  st.setProperty('--brand', c.hex);
+  st.setProperty('--brand-rgb', `${r}, ${g}, ${b}`);
+  st.setProperty('--brand-dark', `rgb(${dk(r)}, ${dk(g)}, ${dk(b)})`);
+}
+function openHomeColorSheet() {
+  const cur = getYearColor(_homeYear).id;
+  document.getElementById('home-color-title').textContent = `${_homeYear} 年的色彩（首頁與這一年的所有行程）`;
+  document.getElementById('home-color-list').innerHTML = THEME_COLORS.map(c => `
+    <button class="action-sheet-btn" onclick="setYearColor('${c.id}')" style="justify-content:space-between">
+      <span style="display:flex;align-items:center;gap:12px"><span class="theme-swatch" style="background:${c.hex}"></span>${esc(c.name)}</span>
+      ${c.id === cur ? '<svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px" style="fill:var(--brand)"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>' : ''}
+    </button>`).join('');
+  document.getElementById('modal-home-color').classList.add('open');
+}
+function setYearColor(id) {
+  if (!meta.homeColors) meta.homeColors = {};
+  meta.homeColors[_homeYear] = id;
+  saveMeta();
+  applyYearTheme(_homeYear);
+  closeActionSheet('modal-home-color');
+  renderHomeTripList();
+}
+
 function openHomeLayoutSheet() {
   const cur = getYearLayout(_homeYear);
   const over = visibleTripCount(_homeYear) > HOME_POSTER_MAX;
@@ -869,7 +917,7 @@ function openHomeLayoutSheet() {
   document.getElementById('home-layout-list').innerHTML = HOME_LAYOUTS.map(l => `
     <button class="action-sheet-btn" onclick="setYearLayout('${l.id}')" style="justify-content:space-between">
       <span>${esc(l.name)}</span>
-      ${l.id === cur ? '<svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px" fill="#4A6FDC"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>' : ''}
+      ${l.id === cur ? '<svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px" style="fill:var(--brand)"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>' : ''}
     </button>`).join('');
   document.getElementById('modal-home-layout').classList.add('open');
 }
@@ -1973,7 +2021,7 @@ function migrateLegacyPhotos() {
 }
 
 /* 全站主色（藍）：行程時間軸、筆記標題等原本的橙→金漸層，現在統一用這個色 */
-const ACCENT = '#4A6FDC';
+const ACCENT = 'var(--brand)';   // 跟著「色彩」依年份變
 function gradGoldOrange() { return ACCENT; }
 
 /* ─── Toast helper ─── */
@@ -2835,7 +2883,7 @@ function renderExpenseList() {
   const totalAbs = Math.abs(total);
   document.getElementById('expense-total').textContent = `${total < 0 ? '-' : ''}${sym} ${totalAbs.toLocaleString()}`;
   const totalEl = document.getElementById('expense-total');
-  if (totalEl) totalEl.style.color = total < 0 ? '#E53E3E' : '#4A6FDC';
+  if (totalEl) totalEl.style.color = total < 0 ? '#E53E3E' : 'var(--brand)';
   document.getElementById('expense-count').textContent = `${items.length} 筆記錄`;
 
   const allTotal = data.expenses.reduce((s, day) =>
@@ -3182,7 +3230,7 @@ function _mapUpdateSel() {
   if (!dd) return;
   dd.innerHTML = maps.map((m, i) => {
     const active = i === _mapIdx;
-    return '<div onclick="mapSelPick(' + i + ')" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-family:var(--mono);font-size:14px;color:' + (active ? '#4A6FDC' : '#1A1A1A') + ';font-weight:' + (active ? 700 : 400) + ';cursor:pointer;border-bottom:0.5px solid #F0F0F0">' +
+    return '<div onclick="mapSelPick(' + i + ')" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-family:var(--mono);font-size:14px;color:' + (active ? 'var(--brand)' : '#1A1A1A') + ';font-weight:' + (active ? 700 : 400) + ';cursor:pointer;border-bottom:0.5px solid #F0F0F0">' +
       '<span>' + esc(m.name) + '</span>' +
       '<button onclick="event.stopPropagation();mapSelDel(' + i + ')" style="background:none;border:none;color:#CCC;font-size:18px;cursor:pointer;line-height:1;padding:0 0 0 12px">×</button>' +
       '</div>';
