@@ -4503,3 +4503,6 @@ textarea ~ .field-x {
 .gr-v .gr-cell:last-child .gr-photo { height: 39.9cqw; }
 .gr-vstrip { height: 5.6cqw; background: #E8E8E8 center top / cover no-repeat; border-bottom: 1px solid var(--gr-line); }
 .gr-v .gr-txt { padding-top: 3cqw; }
+
+/* 標題下方一行中灰色小字：今年旅遊總天數 */
+.gr-title-sub { margin-top: 1.6cqw; font-size: 2.8cqw; font-weight: 500; line-height: 1.2; letter-spacing: 0; color: #8E8E93; }

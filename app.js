@@ -4,7 +4,7 @@
 ═══════════════════════════════════════ */
 
 /* 版本號：顯示在「設定」頁最下方，每次推送更新時一起遞增，用來確認手機拿到的是不是最新版 */
-const APP_VERSION = '2026.12.20.53';
+const APP_VERSION = '2026.12.20.54';
 
 /* ─── SVG Icon Strings ─── */
 const EDIT_SVG  = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960"><path d="M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z"/></svg>`;
@@ -1018,7 +1018,7 @@ function renderHomeGrid(el, trips) {
     }
     const days = tripDayCount(trip);
     const dayTxt = days > 0 ? `${days} ${days === 1 ? 'day' : 'days'}` : '';
-    return { id: trip.id, name: trip.name || '未命名行程', date, sub: trip.sub || '', dayTxt, covers: tripCovers(trip).map(resolvePhoto).filter(Boolean) };
+    return { id: trip.id, days, name: trip.name || '未命名行程', date, sub: trip.sub || '', dayTxt, covers: tripCovers(trip).map(resolvePhoto).filter(Boolean) };
   };
   const V = trips.map(view);
   const photo = (v, cls = '') => `
@@ -1034,11 +1034,12 @@ function renderHomeGrid(el, trips) {
       ${v.dayTxt ? `<div class="gr-sub">${esc(v.dayTxt)}</div>` : ''}
     </div>`;
 
+  const totalDays = V.reduce((sum, v) => sum + (v.days || 0), 0);   // 這一年所有行程的天數加總
   // 第 1 列：標題 ＋ 第 1 個行程的照片
   let html = `
     <div class="gr-head">
       ${photo(V[0], 'gr-head-photo')}
-      <div class="gr-title"><span>${_homeYear}</span><span>${n}</span><span>${n === 1 ? 'TRIP' : 'TRIPS'}</span></div>
+      <div class="gr-title"><span>${_homeYear}</span><span>${n}</span><span>${n === 1 ? 'TRIP' : 'TRIPS'}</span>${totalDays > 0 ? `<div class="gr-title-sub">${totalDays} ${totalDays === 1 ? 'day' : 'days'} in total</div>` : ''}</div>
     </div>`;
 
   // 第 2 列：第 1 個行程的文字（靠右）＋ 第 2 個行程
