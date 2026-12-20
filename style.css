@@ -4508,7 +4508,7 @@ textarea ~ .field-x {
 .gr-title-sub { margin-top: 1.6cqw; font-size: 2.8cqw; font-weight: 500; line-height: 1.2; letter-spacing: 0; color: #8E8E93; }
 
 /* 首頁「更多」選單：icon 用系統色（跟著「色彩」變） */
-#modal-home-more .action-sheet-btn svg, #modal-home-more .action-sheet-btn svg path { fill: var(--brand); }
+#modal-home-more .action-sheet-btn svg, #modal-home-more .action-sheet-btn svg path { fill: var(--brand-deep, var(--brand)); }   /* 跟行程內頁的 icon 同色 */
 #modal-home-more .action-sheet-btn-cancel { color: inherit; }
 
 /* 色彩選擇：色塊格狀排列（一列 4 個） */
